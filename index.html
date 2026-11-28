@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TuxLikeMangos — Linux, ripened from scratch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff4df;--bg2:#ffe8bd;--ink:#1d1a15;--mute:#6b6254;--card:#fffaf0;--line:#1d1a1522;--mango:#ff8a1f;--sun:#ffc23d;--leaf:#2f7a3e;--btn:#1d1a15;--btnt:#fff4df;
+ --disp:'Fraunces',Georgia,'Times New Roman',serif;--body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17130d;--bg2:#241c10;--ink:#fff1d6;--mute:#b3a58c;--card:#1f1911;--line:#fff1d622;--btn:#ffb02e;--btnt:#1d1a15}}
+:root[data-theme="dark"]{--bg:#17130d;--bg2:#241c10;--ink:#fff1d6;--mute:#b3a58c;--card:#1f1911;--line:#fff1d622;--btn:#ffb02e;--btnt:#1d1a15}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 var(--body);overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:16px}
+.logo{font:800 1.35rem var(--disp);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{display:inline-block;width:26px;height:22px;border-radius:60% 40% 55% 45%/55% 55% 45% 45%;background:linear-gradient(135deg,var(--sun),var(--mango));transform:rotate(-18deg)}
+nav .links{display:flex;gap:22px;align-items:center;font-weight:500}
+nav .links a{text-decoration:none;opacity:.8}nav .links a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--btn);color:var(--btnt)!important;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:1rem;transition:transform .15s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.btn.ghost{background:transparent;color:var(--ink)!important;border:2px solid var(--ink)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 70px}
+.tag{display:inline-block;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+h1{font:800 clamp(2.9rem,8vw,6.2rem)/.95 var(--disp);letter-spacing:-.03em;margin:18px 0 22px}
+h1 em{font-style:italic;color:var(--mango)}
+.lead{font-size:1.25rem;color:var(--mute);max-width:34ch;margin:0 0 30px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.art{position:relative}
+.art svg{width:100%;height:auto;display:block;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(1deg)}}
+.strip{background:var(--ink);color:var(--bg);overflow:hidden;padding:16px 0;transform:rotate(-1.2deg);margin:0 -20px}
+.strip div{display:flex;gap:44px;white-space:nowrap;width:max-content;font:700 1.3rem var(--disp);animation:run 28s linear infinite}
+.strip span:nth-child(even){color:var(--sun)}
+@keyframes run{to{transform:translateX(-50%)}}
+section{padding:90px 0 20px}
+h2{font:800 clamp(2rem,5vw,3.4rem)/1.05 var(--disp);letter-spacing:-.02em;margin:0 0 14px}
+.sub{color:var(--mute);max-width:52ch;margin:0 0 40px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px var(--mango)}
+.card b{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--bg2);font:800 1.2rem var(--disp);color:var(--mango);margin-bottom:14px}
+.card h3{font:800 1.3rem var(--disp);margin:0 0 6px}.card p{margin:0;color:var(--mute);font-size:.98rem}
+.card:nth-child(2) b,.card:nth-child(5) b{color:var(--leaf)}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.sheet{background:linear-gradient(160deg,var(--sun),var(--mango));color:#1d1a15;border-radius:32px;padding:34px;transform:rotate(1.5deg);box-shadow:0 30px 60px -30px #ff8a1f}
+.sheet h4{font:800 1.8rem var(--disp);margin:0 0 4px}
+.sheet small{opacity:.75;font-weight:500}
+.sheet dl{margin:22px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 22px}
+.sheet dt{font-weight:700;opacity:.7}.sheet dd{margin:0;font-weight:700}
+.steps{counter-reset:s;display:grid;gap:16px}
+.step{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.step:before{counter-increment:s;content:counter(s);font:800 2.2rem/1 var(--disp);color:var(--mango)}
+.step h3{margin:0 0 6px;font:800 1.2rem var(--disp)}
+.code{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--bg2);border-radius:14px;padding:10px 10px 10px 16px;font:500 .92rem ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto}
+.code code{white-space:nowrap}
+.copy{flex:none;border:0;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 12px;font:700 .8rem var(--body);cursor:pointer}
+.gh{margin:90px 0 40px;background:var(--ink);color:var(--bg);border-radius:36px;padding:54px 40px;text-align:center;position:relative;overflow:hidden}
+.gh:before{content:"";position:absolute;width:340px;height:340px;right:-90px;top:-120px;border-radius:50%;background:radial-gradient(circle,var(--mango),transparent 70%);opacity:.55}
+.gh h2{position:relative}.gh p{position:relative;opacity:.8;margin:0 auto 26px;max-width:46ch}
+.gh .btn{background:var(--sun);color:#1d1a15!important;position:relative}
+.setup{position:relative;display:none;margin:26px auto 0;max-width:560px;gap:8px;background:#ffffff14;border-radius:999px;padding:6px}
+.setup.on{display:flex}
+.setup input{flex:1;min-width:0;background:transparent;border:0;color:inherit;padding:10px 16px;font:500 1rem var(--body);outline:0}
+.setup button{border:0;border-radius:999px;background:var(--mango);color:#1d1a15;font-weight:700;padding:10px 20px;cursor:pointer}
+.setup-note{position:relative;font-size:.8rem;opacity:.6;margin-top:10px}
+footer{padding:30px 0 50px;color:var(--mute);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:860px){.hero,.spec{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}nav .links a.h{display:none}.art{max-width:380px;margin:0 auto}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}.step{grid-template-columns:1fr}.gh{padding:40px 22px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+ <a class="logo" href="#top"><i></i>TuxLikeMangos</a>
+ <div class="links"><a class="h" href="#inside">Inside</a><a class="h" href="#build">Build</a><a class="btn" data-gh href="#github">GitHub ↗</a></div>
+</nav>
+
+<header class="hero" id="top">
+ <div>
+  <span class="tag">Independent · Built from scratch</span>
+  <h1>Linux, <em>ripened</em> from scratch.</h1>
+  <p class="lead">A tiny, friendly distro with its own kernel build, its own init setup and its own tools. No Debian underneath. No Arch underneath. Just mango.</p>
+  <div class="cta"><a class="btn" data-gh data-rel="releases" href="#github">Get the ISO</a><a class="btn ghost" href="#build">Build it yourself</a></div>
+ </div>
+ <div class="art" aria-hidden="true">
+  <svg viewBox="0 0 400 430" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <radialGradient id="mg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffe066"/><stop offset=".55" stop-color="#ffa51f"/><stop offset="1" stop-color="#ee5a24"/></radialGradient>
+   </defs>
+   <circle cx="200" cy="215" r="190" fill="#ffc23d" opacity=".55"/>
+   <ellipse cx="200" cy="402" rx="130" ry="14" fill="#1d1a15" opacity=".18"/>
+   <ellipse cx="200" cy="250" rx="112" ry="150" fill="#23201b"/>
+   <ellipse cx="204" cy="275" rx="74" ry="112" fill="#fffaf0"/>
+   <ellipse cx="170" cy="150" rx="28" ry="32" fill="#fffaf0"/><ellipse cx="232" cy="150" rx="28" ry="32" fill="#fffaf0"/>
+   <path d="M156 150q14-16 28 0M218 150q14-16 28 0" stroke="#23201b" stroke-width="6" fill="none" stroke-linecap="round"/>
+   <path d="M178 178q24-14 48 0q-6 26-24 26t-24-26z" fill="#ff9a1f"/>
+   <path d="M186 188q16 8 32 0" stroke="#c0430d" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <ellipse cx="140" cy="396" rx="42" ry="16" fill="#ff9a1f"/><ellipse cx="268" cy="396" rx="42" ry="16" fill="#ff9a1f"/>
+   <g transform="rotate(-22 215 300)"><ellipse cx="215" cy="300" rx="86" ry="66" fill="url(#mg)"/><ellipse cx="190" cy="278" rx="26" ry="14" fill="#fff" opacity=".35"/></g>
+   <path d="M262 232q6-18 14-26" stroke="#7a4a1d" stroke-width="7" fill="none" stroke-linecap="round"/>
+   <path d="M278 210q34-22 58 2q-26 22-58-2z" fill="#2f7a3e"/>
+   <ellipse cx="128" cy="290" rx="24" ry="62" fill="#2d2924" transform="rotate(28 128 290)"/>
+   <ellipse cx="300" cy="320" rx="22" ry="40" fill="#2d2924" transform="rotate(-35 300 320)"/>
+  </svg>
+ </div>
+</header>
+</div>
+
+<div class="strip" aria-hidden="true"><div>
+ <span>musl libc</span><span>OpenRC</span><span>BusyBox</span><span>Dropbear SSH</span><span>BIOS + UEFI</span><span>runs from RAM</span>
+ <span>musl libc</span><span>OpenRC</span><span>BusyBox</span><span>Dropbear SSH</span><span>BIOS + UEFI</span><span>runs from RAM</span>
+</div></div>
+
+<div class="wrap">
+<section id="inside">
+ <h2>Everything ripe, nothing extra.</h2>
+ <p class="sub">TuxLikeMangos is assembled piece by piece from upstream sources. Small enough to understand, complete enough to actually use.</p>
+ <div class="grid">
+  <div class="card"><b>1</b><h3>Truly from scratch</h3><p>Not a respin. The kernel, libc, userland and init are compiled from their official sources on a build host.</p></div>
+  <div class="card"><b>2</b><h3>OpenRC init</h3><p>Plain, readable service scripts. Networking, logging, cron, time sync and SSH are all ordinary OpenRC services.</p></div>
+  <div class="card"><b>3</b><h3>Light on musl</h3><p>A static BusyBox on musl keeps the whole system tiny, quick to boot and easy to reason about.</p></div>
+  <div class="card"><b>4</b><h3>mango, the package tool</h3><p>Install, remove, search and pack your own <code>.mango</code> packages with one small shell tool.</p></div>
+  <div class="card"><b>5</b><h3>Its own fastfetch</h3><p>A custom system overview with the penguin-and-mango logo, memory bars and a swappable logo file.</p></div>
+  <div class="card"><b>6</b><h3>Boots anywhere</h3><p>One hybrid ISO for BIOS and UEFI. Write it to a USB stick or try it in QEMU first.</p></div>
+ </div>
+</section>
+
+<section>
+ <div class="spec">
+  <div>
+   <h2>Small on paper, friendly in use.</h2>
+   <p class="sub">Log in, run <code>fastfetch</code>, and you’re looking at a complete little system: networking via DHCP, SSH via Dropbear, Polish or any other keymap you build in.</p>
+   <a class="btn ghost" href="#build">See how it’s made</a>
+  </div>
+  <div class="sheet">
+   <h4>TuxLikeMangos</h4><small>The spec sheet</small>
+   <dl><dt>Kernel</dt><dd>Linux 6.12</dd><dt>Init</dt><dd>OpenRC 0.54</dd><dt>Libc</dt><dd>musl 1.2.5</dd><dt>Userland</dt><dd>BusyBox 1.36</dd><dt>SSH</dt><dd>Dropbear</dd><dt>Boot</dt><dd>BIOS + UEFI, from RAM</dd><dt>Packages</dt><dd>mango</dd></dl>
+  </div>
+ </div>
+</section>
+
+<section id="build">
+ <h2>Three steps to your own mango.</h2>
+ <p class="sub">Build on any Debian machine. Debian is just the workshop; it isn’t part of the result.</p>
+ <div class="steps">
+  <div class="step"><div><h3>Grab the build script</h3><p style="margin:0 0 12px;color:var(--mute)">Clone the repository and enter it.</p><div class="code"><code data-c>git clone &lt;your-repo-url&gt; &amp;&amp; cd tuxlikemangos</code><button class="copy">Copy</button></div></div></div>
+  <div class="step"><div><h3>Let it ripen</h3><p style="margin:0 0 12px;color:var(--mute)">The first build compiles the kernel, so grab a snack.</p><div class="code"><code data-c>sudo ./build-tuxlikemangos-mega.sh</code><button class="copy">Copy</button></div></div></div>
+  <div class="step"><div><h3>Taste it</h3><p style="margin:0 0 12px;color:var(--mute)">Boot it in QEMU, or write it to a USB stick.</p><div class="code"><code data-c>./build-tuxlikemangos-mega.sh run</code><button class="copy">Copy</button></div></div></div>
+ </div>
+</section>
+
+<section class="gh" id="github" style="padding:54px 40px">
+ <h2>Peek at the source.</h2>
+ <p>Everything lives on GitHub: the build script, the services, the logo. Fork it, break it, make it yours.</p>
+ <a class="btn" data-gh href="#github">Open on GitHub ↗</a>
+ <div class="setup" id="setup"><input id="ghin" type="url" placeholder="Paste your GitHub link here…" aria-label="GitHub link"><button id="ghsave">Save</button></div>
+ <div class="setup-note" id="note" hidden>Owner setup: paste your link above, or set GITHUB_URL at the top of the script.</div>
+</section>
+
+<footer><span>🥭 TuxLikeMangos — made with mangos.</span><span>An independent project. Not affiliated with Debian or Arch.</span></footer>
+</div>
+
+<script>
+// ▼▼▼ PASTE YOUR GITHUB LINK HERE ▼▼▼
+const GITHUB_URL = "";
+// ▲▲▲ e.g. "https://github.com/yourname/tuxlikemangos" ▲▲▲
+
+let url = GITHUB_URL;
+try { if (!url) url = localStorage.getItem("tlm_gh") || ""; } catch (e) {}
+
+function apply() {
+  const ok = /^https?:\/\//.test(url);
+  document.querySelectorAll("[data-gh]").forEach(a => {
+    if (ok) {
+      const rel = a.dataset.rel === "releases" ? url.replace(/\/$/, "") + "/releases" : url;
+      a.href = rel; a.target = "_blank"; a.rel = "noopener";
+    } else { a.href = "#github"; a.removeAttribute("target"); }
+  });
+  document.querySelectorAll("[data-c]").forEach(c => {
+    if (ok) c.textContent = c.textContent.replace("<your-repo-url>", url.replace(/\/$/, "") + ".git");
+  });
+  document.getElementById("setup").classList.toggle("on", !GITHUB_URL && !ok);
+  document.getElementById("note").hidden = !!GITHUB_URL || ok;
+}
+document.getElementById("ghsave").addEventListener("click", () => {
+  const v = document.getElementById("ghin").value.trim();
+  if (!/^https?:\/\//.test(v)) { document.getElementById("ghin").focus(); return; }
+  url = v;
+  try { localStorage.setItem("tlm_gh", v); } catch (e) {}
+  apply();
+});
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () => {
+  const t = b.previousElementSibling.textContent;
+  try { navigator.clipboard.writeText(t); } catch (e) {}
+  b.textContent = "Copied!"; setTimeout(() => b.textContent = "Copy", 1400);
+}));
+apply();
+</script>
+</body>
+</html>
