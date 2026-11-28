@@ -48,7 +48,7 @@ Zależności (`build-essential`, `meson`, `grub-*`, `xorriso`, `patchelf` itd.) 
 ## Szybki start
 
 ```bash
-git clone <adres-tego-repo> && cd <katalog>
+git clone <TuxLikesMangos> && cd <katalog>
 sudo ./build-tuxlikemangos-mega.sh
 ```
 
