@@ -65,11 +65,6 @@ h2{font:800 clamp(2rem,5vw,3.4rem)/1.05 var(--disp);letter-spacing:-.02em;margin
 .gh:before{content:"";position:absolute;width:340px;height:340px;right:-90px;top:-120px;border-radius:50%;background:radial-gradient(circle,var(--mango),transparent 70%);opacity:.55}
 .gh h2{position:relative}.gh p{position:relative;opacity:.8;margin:0 auto 26px;max-width:46ch}
 .gh .btn{background:var(--sun);color:#1d1a15!important;position:relative}
-.setup{position:relative;display:none;margin:26px auto 0;max-width:560px;gap:8px;background:#ffffff14;border-radius:999px;padding:6px}
-.setup.on{display:flex}
-.setup input{flex:1;min-width:0;background:transparent;border:0;color:inherit;padding:10px 16px;font:500 1rem var(--body);outline:0}
-.setup button{border:0;border-radius:999px;background:var(--mango);color:#1d1a15;font-weight:700;padding:10px 20px;cursor:pointer}
-.setup-note{position:relative;font-size:.8rem;opacity:.6;margin-top:10px}
 footer{padding:30px 0 50px;color:var(--mute);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media (max-width:860px){.hero,.spec{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}nav .links a.h{display:none}.art{max-width:380px;margin:0 auto}}
 @media (max-width:560px){.grid{grid-template-columns:1fr}.step{grid-template-columns:1fr}.gh{padding:40px 22px}}
@@ -80,7 +75,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:.9rem;display:flex;justif
 <div class="wrap">
 <nav>
  <a class="logo" href="#top"><i></i>TuxLikeMangos</a>
- <div class="links"><a class="h" href="#inside">Inside</a><a class="h" href="#build">Build</a><a class="btn" data-gh href="#github">GitHub ↗</a></div>
+ <div class="links"><a class="h" href="#inside">Inside</a><a class="h" href="#build">Build</a><a class="btn" data-gh href="https://github.com/iguszdev/TuxLikesMangos" target="_blank" rel="noopener">GitHub ↗</a></div>
 </nav>
 
 <header class="hero" id="top">
@@ -88,7 +83,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:.9rem;display:flex;justif
   <span class="tag">Independent · Built from scratch</span>
   <h1>Linux, <em>ripened</em> from scratch.</h1>
   <p class="lead">A tiny, friendly distro with its own kernel build, its own init setup and its own tools. No Debian underneath. No Arch underneath. Just mango.</p>
-  <div class="cta"><a class="btn" data-gh data-rel="releases" href="#github">Get the ISO</a><a class="btn ghost" href="#build">Build it yourself</a></div>
+  <div class="cta"><a class="btn" data-gh data-rel="releases" href="https://github.com/iguszdev/TuxLikesMangos/releases" target="_blank" rel="noopener">Get the ISO</a><a class="btn ghost" href="#build">Build it yourself</a></div>
  </div>
  <div class="art" aria-hidden="true">
   <svg viewBox="0 0 400 430" xmlns="http://www.w3.org/2000/svg">
@@ -151,8 +146,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:.9rem;display:flex;justif
  <h2>Three steps to your own mango.</h2>
  <p class="sub">Build on any Debian machine. Debian is just the workshop; it isn’t part of the result.</p>
  <div class="steps">
-  <div class="step"><div><h3>Grab the build script</h3><p style="margin:0 0 12px;color:var(--mute)">Clone the repository and enter it.</p><div class="code"><code data-c>git clone &lt;https://github.com/iguszdev/TuxLikesMangos
-&gt; &amp;&amp; cd tuxlikemangos</code><button class="copy">Copy</button></div></div></div>
+  <div class="step"><div><h3>Grab the build script</h3><p style="margin:0 0 12px;color:var(--mute)">Clone the repository and enter it.</p><div class="code"><code data-c>git clone https://github.com/iguszdev/TuxLikesMangos.git &amp;&amp; cd TuxLikesMangos</code><button class="copy">Copy</button></div></div></div>
   <div class="step"><div><h3>Let it ripen</h3><p style="margin:0 0 12px;color:var(--mute)">The first build compiles the kernel, so grab a snack.</p><div class="code"><code data-c>sudo ./build-tuxlikemangos-mega.sh</code><button class="copy">Copy</button></div></div></div>
   <div class="step"><div><h3>Taste it</h3><p style="margin:0 0 12px;color:var(--mute)">Boot it in QEMU, or write it to a USB stick.</p><div class="code"><code data-c>./build-tuxlikemangos-mega.sh run</code><button class="copy">Copy</button></div></div></div>
  </div>
@@ -161,48 +155,27 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:.9rem;display:flex;justif
 <section class="gh" id="github" style="padding:54px 40px">
  <h2>Peek at the source.</h2>
  <p>Everything lives on GitHub: the build script, the services, the logo. Fork it, break it, make it yours.</p>
- <a class="btn" data-gh href="#github">Open on GitHub ↗</a>
- <div class="setup" id="setup"><input id="ghin" type="url" placeholder="github.com/iguszdev/TuxLikesMangos" aria-label="GitHub link"><button id="ghsave">Save</button></div>
+ <a class="btn" data-gh href="https://github.com/iguszdev/TuxLikesMangos" target="_blank" rel="noopener">Open on GitHub ↗</a>
 </section>
 
 <footer><span>🥭 TuxLikeMangos — made with mangos.</span><span>An independent project. Not affiliated with Debian or Arch.</span></footer>
 </div>
 
 <script>
-// ▼▼▼ PASTE YOUR GITHUB LINK HERE ▼▼▼
-const GITHUB_URL = "";
-// ▲▲▲ e.g. "https://github.com/yourname/tuxlikemangos" ▲▲▲
+const GITHUB_URL = "https://github.com/iguszdev/TuxLikesMangos";
 
-let url = GITHUB_URL;
-try { if (!url) url = localStorage.getItem("tlm_gh") || ""; } catch (e) {}
-
-function apply() {
-  const ok = /^https?:\/\//.test(url);
-  document.querySelectorAll("[data-gh]").forEach(a => {
-    if (ok) {
-      const rel = a.dataset.rel === "releases" ? url.replace(/\/$/, "") + "/releases" : url;
-      a.href = rel; a.target = "_blank"; a.rel = "noopener";
-    } else { a.href = "#github"; a.removeAttribute("target"); }
-  });
-  document.querySelectorAll("[data-c]").forEach(c => {
-    if (ok) c.textContent = c.textContent.replace("<your-repo-url>", url.replace(/\/$/, "") + ".git");
-  });
-  document.getElementById("setup").classList.toggle("on", !GITHUB_URL && !ok);
-  document.getElementById("note").hidden = !!GITHUB_URL || ok;
-}
-document.getElementById("ghsave").addEventListener("click", () => {
-  const v = document.getElementById("ghin").value.trim();
-  if (!/^https?:\/\//.test(v)) { document.getElementById("ghin").focus(); return; }
-  url = v;
-  try { localStorage.setItem("tlm_gh", v); } catch (e) {}
-  apply();
+document.querySelectorAll("[data-gh]").forEach(a => {
+  const base = GITHUB_URL.replace(/\/$/, "");
+  a.href = a.dataset.rel === "releases" ? base + "/releases" : base;
+  a.target = "_blank";
+  a.rel = "noopener";
 });
+
 document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () => {
   const t = b.previousElementSibling.textContent;
   try { navigator.clipboard.writeText(t); } catch (e) {}
   b.textContent = "Copied!"; setTimeout(() => b.textContent = "Copy", 1400);
 }));
-apply();
 </script>
 </body>
 </html>
