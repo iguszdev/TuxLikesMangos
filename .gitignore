@@ -1,0 +1,11 @@
+src/
+linux/
+sysroot/
+stage/
+rootfs/
+iso/
+out/
+*.o
+*.a
+*.iso
+*.img

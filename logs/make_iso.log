@@ -1,0 +1,17 @@
+motyw GRUB-a: Mango
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+Drive current: -outdev 'stdio:/home/ignus/tlm-build/out/tuxlikemangos.iso'
+Media current: stdio file, overwriteable
+Media status : is blank
+Media summary: 0 sessions, 0 data blocks, 0 data,  389g free
+Added to ISO image: directory '/'='/tmp/grub.2houYS'
+xorriso : UPDATE :     674 files added in 1 seconds
+Added to ISO image: directory '/'='/home/ignus/tlm-build/iso'
+xorriso : UPDATE :     687 files added in 1 seconds
+xorriso : NOTE : Copying to System Area: 512 bytes from file '/usr/lib/grub/i386-pc/boot_hybrid.img'
+xorriso : UPDATE : Thank you for being patient. Working since 0 seconds.
+ISO image produced: 19535 sectors
+Written to medium : 19535 sectors at LBA 0
+Writing to 'stdio:/home/ignus/tlm-build/out/tuxlikemangos.iso' completed successfully.
+
