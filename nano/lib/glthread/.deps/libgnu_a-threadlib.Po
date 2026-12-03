@@ -1,0 +1,46 @@
+glthread/libgnu_a-threadlib.o: glthread/threadlib.c ../config.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/errno.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/errno.h pthread.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/pthread.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h sched.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sched.h sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/endian.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h time.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/time.h stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stddef.h stdlib.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h alloca.h \
+ unistd.h /home/ignus/Downloads/tlm-build/sysroot/include/unistd.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h \
+ getopt-cdefs.h getopt-pfx-core.h getopt-core.h
+../config.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/errno.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/errno.h:
+pthread.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/pthread.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:
+sched.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sched.h:
+sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/endian.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h:
+time.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/time.h:
+stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stddef.h:
+stdlib.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h:
+alloca.h:
+unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h:
+getopt-cdefs.h:
+getopt-pfx-core.h:
+getopt-core.h:

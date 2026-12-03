@@ -1,0 +1,50 @@
+libgnu_a-nl_langinfo.o: nl_langinfo.c ../config.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h langinfo.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/langinfo.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/nl_types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h locale.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/locale.h stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stddef.h \
+ setlocale_null.h arg-nonnull.h stdlib.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h alloca.h \
+ unistd.h /home/ignus/Downloads/tlm-build/sysroot/include/unistd.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/endian.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h \
+ getopt-cdefs.h getopt-pfx-core.h getopt-core.h string.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/string.h strings.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/strings.h
+../config.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+langinfo.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/langinfo.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/nl_types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:
+locale.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/locale.h:
+stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stddef.h:
+setlocale_null.h:
+arg-nonnull.h:
+stdlib.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h:
+alloca.h:
+unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h:
+sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/endian.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h:
+getopt-cdefs.h:
+getopt-pfx-core.h:
+getopt-core.h:
+string.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/string.h:
+strings.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/strings.h:

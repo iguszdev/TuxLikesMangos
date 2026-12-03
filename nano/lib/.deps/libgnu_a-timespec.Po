@@ -1,0 +1,18 @@
+libgnu_a-timespec.o: timespec.c ../config.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h timespec.h \
+ time.h /home/ignus/Downloads/tlm-build/sysroot/include/time.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stddef.h arg-nonnull.h
+../config.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+timespec.h:
+time.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/time.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:
+stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stddef.h:
+arg-nonnull.h:

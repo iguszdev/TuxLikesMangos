@@ -1,0 +1,37 @@
+libgnu_a-setlocale-lock.o: setlocale-lock.c ../config.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h pthread.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/pthread.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h sched.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sched.h sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/endian.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h time.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/time.h stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stddef.h stdlib.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h alloca.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/errno.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/errno.h
+../config.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+pthread.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/pthread.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:
+sched.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sched.h:
+sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/endian.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h:
+time.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/time.h:
+stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stddef.h:
+stdlib.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h:
+alloca.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/errno.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/errno.h:

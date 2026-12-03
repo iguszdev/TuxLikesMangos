@@ -1,0 +1,93 @@
+DateTimeMeter.o: DateTimeMeter.c config.h DateTimeMeter.h Meter.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdint.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/stdint.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/time.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h ListItem.h \
+ Object.h /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ RichString.h ProvideCurses.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/curses.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/ncurses_dll.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdio.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdarg.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/wchar.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/unctrl.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/curses.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/wctype.h XUtils.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/alloca.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/string.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/strings.h Compat.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/fcntl.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/fcntl.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/unistd.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/stat.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/stat.h Macros.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/math.h Machine.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/limits.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/limits.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/endian.h Panel.h CRT.h \
+ Settings.h Hashtable.h HeaderLayout.h Row.h RowField.h \
+ linux/ProcessField.h FunctionBar.h Vector.h Table.h UsersTable.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/time.h
+config.h:
+DateTimeMeter.h:
+Meter.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdint.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/stdint.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/time.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h:
+ListItem.h:
+Object.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+RichString.h:
+ProvideCurses.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/curses.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/ncurses_dll.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdio.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdarg.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/wchar.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/unctrl.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/curses.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/wctype.h:
+XUtils.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/alloca.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/string.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/strings.h:
+Compat.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/fcntl.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/fcntl.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/stat.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/stat.h:
+Macros.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/math.h:
+Machine.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/endian.h:
+Panel.h:
+CRT.h:
+Settings.h:
+Hashtable.h:
+HeaderLayout.h:
+Row.h:
+RowField.h:
+linux/ProcessField.h:
+FunctionBar.h:
+Vector.h:
+Table.h:
+UsersTable.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/time.h:

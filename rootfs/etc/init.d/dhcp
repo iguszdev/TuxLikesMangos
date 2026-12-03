@@ -1,0 +1,23 @@
+#!/sbin/openrc-run
+description="DHCP na wszystkich interfejsach (udhcpc)"
+depend() { need lo; provide net; }
+start() {
+	ebegin "Uruchamiam DHCP"
+	local d n
+	for d in /sys/class/net/*; do
+		n=${d##*/}
+		[ "$n" = lo ] && continue
+		ip link set "$n" up 2>/dev/null
+		udhcpc -b -i "$n" -p "/run/udhcpc.$n.pid" \
+			-s /usr/share/udhcpc/default.script -t 4 -T 2 -A 3 >/dev/null 2>&1
+	done
+	eend 0
+}
+stop() {
+	local p
+	for p in /run/udhcpc.*.pid; do
+		[ -f "$p" ] && kill "$(cat "$p")" 2>/dev/null
+		rm -f "$p"
+	done
+	return 0
+}

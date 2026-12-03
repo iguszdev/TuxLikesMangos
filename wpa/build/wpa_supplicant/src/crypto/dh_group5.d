@@ -1,0 +1,9 @@
+/home/ignus/Downloads/tlm-build/wpa/build/wpa_supplicant/src/crypto/dh_group5.o: \
+ ../src/crypto/dh_group5.c \
+ /home/ignus/Downloads/tlm-build/wpa/src/utils/includes.h \
+ /home/ignus/Downloads/tlm-build/wpa/src/utils/build_config.h \
+ /home/ignus/Downloads/tlm-build/wpa/src/utils/common.h \
+ /home/ignus/Downloads/tlm-build/wpa/src/utils/os.h \
+ /home/ignus/Downloads/tlm-build/wpa/src/utils/wpa_debug.h \
+ /home/ignus/Downloads/tlm-build/wpa/src/utils/wpabuf.h \
+ ../src/crypto/dh_groups.h ../src/crypto/dh_group5.h

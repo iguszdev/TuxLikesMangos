@@ -1,0 +1,50 @@
+malloc/libgnu_a-dynarray_resize.o: malloc/dynarray_resize.c libc-config.h \
+ ../config.h /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/errno.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/errno.h cdefs.h \
+ dynarray.h malloc/dynarray.h stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h string.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/string.h strings.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/strings.h \
+ /usr/lib/gcc/x86_64-linux-gnu/14/include/stdckdint.h stdlib.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h alloca.h \
+ unistd.h /home/ignus/Downloads/tlm-build/sysroot/include/unistd.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/endian.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h \
+ getopt-cdefs.h getopt-pfx-core.h getopt-core.h
+libc-config.h:
+../config.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/errno.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/errno.h:
+cdefs.h:
+dynarray.h:
+malloc/dynarray.h:
+stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:
+string.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/string.h:
+strings.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/strings.h:
+/usr/lib/gcc/x86_64-linux-gnu/14/include/stdckdint.h:
+stdlib.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h:
+alloca.h:
+unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h:
+sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/endian.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h:
+getopt-cdefs.h:
+getopt-pfx-core.h:
+getopt-core.h:

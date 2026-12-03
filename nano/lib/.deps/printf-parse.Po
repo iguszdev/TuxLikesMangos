@@ -1,0 +1,64 @@
+printf-parse.o: printf-parse.c ../config.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h \
+ printf-parse.h printf-args.h stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h wchar.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/wchar.h string.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/string.h strings.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/strings.h stdint.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdint.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/stdint.h limits.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/limits.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/limits.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdarg.h stdlib.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h alloca.h \
+ unistd.h /home/ignus/Downloads/tlm-build/sysroot/include/unistd.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/endian.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h \
+ getopt-cdefs.h getopt-pfx-core.h getopt-core.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/errno.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/errno.h xsize.h \
+ attribute.h
+../config.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+printf-parse.h:
+printf-args.h:
+stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:
+wchar.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/wchar.h:
+string.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/string.h:
+strings.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/strings.h:
+stdint.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdint.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/stdint.h:
+limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdarg.h:
+stdlib.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h:
+alloca.h:
+unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h:
+sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/endian.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h:
+getopt-cdefs.h:
+getopt-pfx-core.h:
+getopt-core.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/errno.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/errno.h:
+xsize.h:
+attribute.h:

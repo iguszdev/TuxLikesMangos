@@ -1,0 +1,39 @@
+libgnu_a-pipe-safer.o: pipe-safer.c ../config.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h \
+ unistd-safer.h unistd.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/unistd.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stddef.h stdlib.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h alloca.h \
+ sys/types.h /home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/endian.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h \
+ getopt-cdefs.h getopt-pfx-core.h getopt-core.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/errno.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/errno.h
+../config.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+unistd-safer.h:
+unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h:
+stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stddef.h:
+stdlib.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h:
+alloca.h:
+sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/endian.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h:
+getopt-cdefs.h:
+getopt-pfx-core.h:
+getopt-core.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/errno.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/errno.h:

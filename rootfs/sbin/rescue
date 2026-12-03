@@ -1,0 +1,11 @@
+#!/bin/busybox sh
+export PATH=/sbin:/bin:/usr/sbin:/usr/bin
+mount -t proc proc /proc 2>/dev/null
+mount -t sysfs sysfs /sys 2>/dev/null
+mount -t devtmpfs devtmpfs /dev 2>/dev/null
+echo
+echo "== TuxLikeMangos: tryb ratunkowy (exit uruchamia nowa powloke) =="
+while :; do
+	setsid cttyhack /bin/sh
+	sleep 1
+done

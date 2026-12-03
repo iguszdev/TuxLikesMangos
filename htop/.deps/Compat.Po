@@ -1,0 +1,53 @@
+Compat.o: Compat.c config.h Compat.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/fcntl.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/fcntl.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/unistd.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/stat.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/stat.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/errno.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/errno.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/limits.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/limits.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/endian.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h XUtils.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdio.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/alloca.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/string.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/strings.h Macros.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/math.h
+config.h:
+Compat.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/fcntl.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/fcntl.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/stat.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/stat.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/errno.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/errno.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/endian.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h:
+XUtils.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdio.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/alloca.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/string.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/strings.h:
+Macros.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/math.h:

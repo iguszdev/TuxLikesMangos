@@ -1,0 +1,50 @@
+libgnu_a-malloca.o: malloca.c ../config.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h malloca.h \
+ alloca.h stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h stdlib.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h unistd.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/unistd.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/endian.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h \
+ getopt-cdefs.h getopt-pfx-core.h getopt-core.h stdint.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdint.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/stdint.h limits.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/limits.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/limits.h \
+ xalloc-oversized.h /usr/lib/gcc/x86_64-linux-gnu/14/include/stdckdint.h \
+ idx.h
+../config.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+malloca.h:
+alloca.h:
+stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:
+stdlib.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h:
+unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h:
+sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/endian.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h:
+getopt-cdefs.h:
+getopt-pfx-core.h:
+getopt-core.h:
+stdint.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdint.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/stdint.h:
+limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/limits.h:
+xalloc-oversized.h:
+/usr/lib/gcc/x86_64-linux-gnu/14/include/stdckdint.h:
+idx.h:

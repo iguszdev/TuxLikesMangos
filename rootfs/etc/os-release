@@ -1,0 +1,7 @@
+NAME="TuxLikeMangos"
+PRETTY_NAME="TuxLikeMangos 2.0 (Mango)"
+ID=tuxlikemangos
+VERSION="2.0"
+VERSION_ID=2.0
+VERSION_CODENAME=Mango
+HOME_URL="https://example.org/tuxlikemangos"

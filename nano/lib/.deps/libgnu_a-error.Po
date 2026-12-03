@@ -1,0 +1,58 @@
+libgnu_a-error.o: error.c ../config.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h error.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdarg.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stddef.h stdio.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdio.h sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/endian.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h stdlib.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h alloca.h \
+ unistd.h /home/ignus/Downloads/tlm-build/sysroot/include/unistd.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h \
+ getopt-cdefs.h getopt-pfx-core.h getopt-core.h string.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/string.h strings.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/strings.h fcntl.h \
+ sys/stat.h time.h /home/ignus/Downloads/tlm-build/sysroot/include/time.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/stat.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/stat.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/fcntl.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/fcntl.h
+../config.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+error.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdarg.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:
+stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stddef.h:
+stdio.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdio.h:
+sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/endian.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h:
+stdlib.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h:
+alloca.h:
+unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h:
+getopt-cdefs.h:
+getopt-pfx-core.h:
+getopt-core.h:
+string.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/string.h:
+strings.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/strings.h:
+fcntl.h:
+sys/stat.h:
+time.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/time.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/stat.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/stat.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/fcntl.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/fcntl.h:

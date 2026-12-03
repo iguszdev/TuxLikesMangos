@@ -1,0 +1,22 @@
+libgnu_a-wmempcpy.o: wmempcpy.c ../config.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h wchar.h \
+ stddef.h /home/ignus/Downloads/tlm-build/sysroot/include/stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/wchar.h string.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/string.h strings.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/strings.h
+../config.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+wchar.h:
+stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/wchar.h:
+string.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/string.h:
+strings.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/strings.h:

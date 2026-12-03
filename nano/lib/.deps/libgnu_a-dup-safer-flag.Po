@@ -1,0 +1,48 @@
+libgnu_a-dup-safer-flag.o: dup-safer-flag.c ../config.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h \
+ unistd-safer.h fcntl.h sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/endian.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h sys/stat.h \
+ time.h /home/ignus/Downloads/tlm-build/sysroot/include/time.h stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/stat.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/stat.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/fcntl.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/fcntl.h unistd.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/unistd.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h stdlib.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h alloca.h \
+ getopt-cdefs.h getopt-pfx-core.h getopt-core.h
+../config.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+unistd-safer.h:
+fcntl.h:
+sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/endian.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h:
+sys/stat.h:
+time.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/time.h:
+stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/stat.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/stat.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/fcntl.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/fcntl.h:
+unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h:
+stdlib.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h:
+alloca.h:
+getopt-cdefs.h:
+getopt-pfx-core.h:
+getopt-core.h:

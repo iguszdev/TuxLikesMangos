@@ -1,0 +1,26 @@
+asnprintf.o: asnprintf.c ../config.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h vasnprintf.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdarg.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stddef.h stdio.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdio.h sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/endian.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h
+../config.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+vasnprintf.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdarg.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:
+stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stddef.h:
+stdio.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdio.h:
+sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/endian.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h:

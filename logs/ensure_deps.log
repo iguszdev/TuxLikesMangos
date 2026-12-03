@@ -1,5 +1,5 @@
-Hit:1 http://deb.debian.org/debian trixie InRelease
-Hit:2 http://security.debian.org/debian-security trixie-security InRelease
+Hit:1 http://security.debian.org/debian-security trixie-security InRelease
+Hit:2 http://deb.debian.org/debian trixie InRelease
 Hit:3 http://deb.debian.org/debian trixie-updates InRelease
 Reading package lists...
 Reading package lists...
@@ -29,4 +29,14 @@ grub-pc-bin is already the newest version (2.12-9+deb13u4).
 grub-efi-amd64-bin is already the newest version (2.12-9+deb13u4).
 xorriso is already the newest version (1.5.6-1.2+b1).
 mtools is already the newest version (4.0.48-1).
-0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+0 upgraded, 0 newly installed, 0 to remove and 29 not upgraded.
+Reading package lists...
+Building dependency tree...
+Reading state information...
+firmware-iwlwifi is already the newest version (20250410-2).
+firmware-realtek is already the newest version (20250410-2).
+firmware-atheros is already the newest version (20250410-2).
+firmware-brcm80211 is already the newest version (20250410-2).
+firmware-mediatek is already the newest version (20250410-2).
+wireless-regdb is already the newest version (2026.09.03-1~deb13u1).
+0 upgraded, 0 newly installed, 0 to remove and 29 not upgraded.

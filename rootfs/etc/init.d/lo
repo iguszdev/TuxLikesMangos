@@ -1,0 +1,10 @@
+#!/sbin/openrc-run
+description="Interfejs loopback"
+depend() { provide loopback; }
+start() {
+	ebegin "Konfiguruje lo"
+	ip addr add 127.0.0.1/8 dev lo 2>/dev/null
+	ip link set lo up
+	eend $?
+}
+stop() { ip link set lo down 2>/dev/null; return 0; }

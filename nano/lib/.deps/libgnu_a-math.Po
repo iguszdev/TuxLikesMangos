@@ -1,0 +1,13 @@
+libgnu_a-math.o: math.c ../config.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h math.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/math.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h
+../config.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+math.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/math.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:

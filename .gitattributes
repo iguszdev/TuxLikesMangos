@@ -1,0 +1,7 @@
+gui-root/usr/lib/libLLVM.so.19.1 filter=lfs diff=lfs merge=lfs -text
+iso/boot/initramfs.gz filter=lfs diff=lfs merge=lfs -text
+out/tuxlikemangos.iso filter=lfs diff=lfs merge=lfs -text
+src/linux-6.12.1.tar.xz filter=lfs diff=lfs merge=lfs -text
+/out/initramfs.gz filter=lfs diff=lfs merge=lfs -text
+/rootfs/usr/lib/libLLVM.so.19.1 filter=lfs diff=lfs merge=lfs -text
+/stage/gui/usr/lib/libLLVM.so.19.1 filter=lfs diff=lfs merge=lfs -text

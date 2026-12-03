@@ -1,0 +1,7 @@
+#!/sbin/openrc-run
+description="Logi systemowe (busybox syslogd)"
+command=/sbin/syslogd
+command_args="-n -O /var/log/messages"
+command_background=true
+pidfile=/run/syslogd.pid
+depend() { provide logger; }

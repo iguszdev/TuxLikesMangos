@@ -1,0 +1,36 @@
+libgnu_a-stat-time.o: stat-time.c ../config.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h stat-time.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/errno.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/errno.h \
+ /usr/lib/gcc/x86_64-linux-gnu/14/include/stdckdint.h stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h \
+ sys/stat.h sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/endian.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h time.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/time.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/stat.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/stat.h
+../config.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+stat-time.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/errno.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/errno.h:
+/usr/lib/gcc/x86_64-linux-gnu/14/include/stdckdint.h:
+stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:
+sys/stat.h:
+sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/endian.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h:
+time.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/time.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/stat.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/stat.h:

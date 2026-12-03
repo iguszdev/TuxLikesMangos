@@ -1,0 +1,26 @@
+libgnu_a-xsize.o: xsize.c ../config.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h xsize.h \
+ stddef.h /home/ignus/Downloads/tlm-build/sysroot/include/stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h limits.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/limits.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/limits.h stdint.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdint.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/stdint.h \
+ attribute.h
+../config.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+xsize.h:
+stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:
+limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/limits.h:
+stdint.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdint.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/stdint.h:
+attribute.h:

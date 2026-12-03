@@ -1,0 +1,59 @@
+lib/libnl_3_la-version.lo: lib/version.c include/nl-default.h \
+ include/config.h include/base/nl-base-utils.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/byteswap.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdint.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/stdint.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/alloca.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdarg.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/limits.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/limits.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/inttypes.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/unistd.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/errno.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/errno.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/string.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/strings.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/netinet/in.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/socket.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/socket.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/arpa/inet.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/pthread.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sched.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/time.h \
+ include/netlink/version.h
+include/nl-default.h:
+include/config.h:
+include/base/nl-base-utils.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/byteswap.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdint.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/stdint.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/alloca.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdarg.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/inttypes.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/errno.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/errno.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/string.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/strings.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/netinet/in.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/socket.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/socket.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/arpa/inet.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/pthread.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sched.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/time.h:
+include/netlink/version.h:

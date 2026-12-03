@@ -1,0 +1,88 @@
+libgnu_a-glob.o: glob.c libc-config.h ../config.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/errno.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/errno.h cdefs.h \
+ glob.h stddef.h /home/ignus/Downloads/tlm-build/sysroot/include/stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h \
+ sys/stat.h sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/endian.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h time.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/time.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/stat.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/stat.h \
+ glob-libc.gl.h fcntl.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/fcntl.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/fcntl.h unistd.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/unistd.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h stdlib.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h alloca.h \
+ getopt-cdefs.h getopt-pfx-core.h getopt-core.h \
+ /usr/lib/gcc/x86_64-linux-gnu/14/include/stdckdint.h stdint.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdint.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/stdint.h limits.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/limits.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/limits.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/pwd.h dirent.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/dirent.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/dirent.h string.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/string.h strings.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/strings.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/fnmatch.h flexmember.h \
+ glob_internal.h scratch_buffer.h malloc/scratch_buffer.gl.h
+libc-config.h:
+../config.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/errno.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/errno.h:
+cdefs.h:
+glob.h:
+stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:
+sys/stat.h:
+sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/endian.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h:
+time.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/time.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/stat.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/stat.h:
+glob-libc.gl.h:
+fcntl.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/fcntl.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/fcntl.h:
+unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h:
+stdlib.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h:
+alloca.h:
+getopt-cdefs.h:
+getopt-pfx-core.h:
+getopt-core.h:
+/usr/lib/gcc/x86_64-linux-gnu/14/include/stdckdint.h:
+stdint.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdint.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/stdint.h:
+limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/pwd.h:
+dirent.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/dirent.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/dirent.h:
+string.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/string.h:
+strings.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/strings.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/fnmatch.h:
+flexmember.h:
+glob_internal.h:
+scratch_buffer.h:
+malloc/scratch_buffer.gl.h:

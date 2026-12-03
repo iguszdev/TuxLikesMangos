@@ -1,3 +1,13 @@
+aplikacja: ncurses 6.5
+aplikacja: nano 8.2
+aplikacja: htop 3.3.0
 keymap pl: brak (uzywam domyslnego us)
 font: /usr/share/consolefonts/Lat2-Terminus16.psf.gz
-rootfs zlozony: 4.6M
+firmware: 257M
+aplikacja: gui v3.21
+== test rootfs ==
+busybox: statyczny - OK
+busybox sh: OK
+openrc: OK
+test rootfs: OK
+rootfs zlozony: 596M

@@ -1,0 +1,8 @@
+root:x:0:
+tty:x:5:
+wheel:x:10:mango
+audio:x:29:mango
+video:x:44:mango
+input:x:97:mango
+mango:x:1000:
+nogroup:x:65534:

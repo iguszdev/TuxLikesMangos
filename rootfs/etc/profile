@@ -1,0 +1,4 @@
+export PATH=/sbin:/bin:/usr/sbin:/usr/bin
+export HISTFILE="$HOME/.ash_history"
+for f in /etc/profile.d/*.sh; do [ -r "$f" ] && . "$f"; done
+unset f

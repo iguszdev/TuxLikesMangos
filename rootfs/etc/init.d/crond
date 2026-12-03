@@ -1,0 +1,7 @@
+#!/sbin/openrc-run
+description="Cron (busybox crond)"
+command=/usr/sbin/crond
+command_args="-f -S -c /var/spool/cron/crontabs"
+command_background=true
+pidfile=/run/crond.pid
+depend() { use logger; }

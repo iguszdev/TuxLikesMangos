@@ -1,0 +1,147 @@
+#!/bin/sh
+# mango - maly menedzer pakietow TuxLikeMangos
+#   pakiet: nazwa-wersja.mango  (tar.gz z plikami + .PKGINFO)
+DB=/var/lib/mango/db
+REPO=/var/lib/mango/repo
+CACHE=/var/cache/mango
+ROOT=${MANGO_ROOT:-}
+[ -f /etc/mango/mango.conf ] && . /etc/mango/mango.conf
+# REPO_URL w /etc/mango/mango.conf, np. REPO_URL=http://serwer/mango
+
+die() { echo "mango: $*" >&2; exit 1; }
+need_root() { [ "$(id -u)" = 0 ] || die "wymagane uprawnienia roota"; }
+
+usage() {
+	cat <<EOT
+mango - menedzer pakietow TuxLikeMangos
+  mango install <plik.mango|nazwa>...   instaluj
+  mango remove  <nazwa>...              usun
+  mango list                            zainstalowane pakiety
+  mango info    <nazwa>                 informacje o pakiecie
+  mango files   <nazwa>                 pliki pakietu
+  mango owns    <sciezka>               do jakiego pakietu nalezy plik
+  mango search  [fraza]                 szukaj w lokalnym repo
+  mango pack <katalog> <nazwa> <wersja> [opis] [zaleznosci]
+                                        spakuj katalog do pakietu .mango
+  mango index                           wygeneruj INDEX repozytorium
+Repo lokalne: $REPO   (opcjonalnie REPO_URL w /etc/mango/mango.conf)
+Uwaga: system dziala z RAM - pakiety znikaja po restarcie.
+EOT
+}
+
+find_pkg() { # nazwa -> sciezka pliku
+	f=$(ls "$REPO/$1"-[0-9]*.mango 2>/dev/null | sort | tail -n 1)
+	if [ -n "$f" ]; then echo "$f"; return 0; fi
+	if [ -n "$REPO_URL" ]; then
+		mkdir -p "$CACHE"
+		wget -q -O "$CACHE/INDEX" "$REPO_URL/INDEX" || die "nie mozna pobrac $REPO_URL/INDEX"
+		file=$(grep "^$1 " "$CACHE/INDEX" | tail -n 1 | cut -d' ' -f2)
+		[ -n "$file" ] || return 1
+		wget -q -O "$CACHE/$file" "$REPO_URL/$file" || die "pobieranie $file nie powiodlo sie"
+		echo "$CACHE/$file"; return 0
+	fi
+	return 1
+}
+
+cmd_install() {
+	need_root
+	[ $# -gt 0 ] || die "podaj pakiet"
+	for arg in "$@"; do
+		case "$arg" in
+			*.mango) pkg=$arg ;;
+			*) pkg=$(find_pkg "$arg") || die "nie znaleziono pakietu: $arg" ;;
+		esac
+		[ -f "$pkg" ] || die "brak pliku: $pkg"
+		tmp=$(mktemp -d) || die "mktemp"
+		tar -xzf "$pkg" -C "$tmp" || die "uszkodzony pakiet: $pkg"
+		[ -f "$tmp/.PKGINFO" ] || die "to nie jest pakiet mango: $pkg"
+		PKG_NAME=; PKG_VERSION=; PKG_DESC=; PKG_DEPS=
+		. "$tmp/.PKGINFO"
+		[ -n "$PKG_NAME" ] || die "pakiet bez nazwy"
+		for d in $PKG_DEPS; do
+			[ -d "$ROOT$DB/$d" ] || { echo "-> zaleznosc: $d"; cmd_install "$d"; }
+		done
+		mkdir -p "$ROOT$DB/$PKG_NAME"
+		mv "$tmp/.PKGINFO" "$ROOT$DB/$PKG_NAME/info"
+		( cd "$tmp" && find . \( -type f -o -type l \) | sed 's|^\./||' | sort ) > "$ROOT$DB/$PKG_NAME/files"
+		cp -a "$tmp"/. "${ROOT:-/}"/ || die "kopiowanie plikow nie powiodlo sie"
+		rm -rf "$tmp"
+		echo "zainstalowano: $PKG_NAME $PKG_VERSION"
+	done
+}
+
+cmd_remove() {
+	need_root
+	[ $# -gt 0 ] || die "podaj pakiet"
+	for n in "$@"; do
+		[ -d "$ROOT$DB/$n" ] || die "nie zainstalowano: $n"
+		while IFS= read -r f; do rm -f "$ROOT/$f"; done < "$ROOT$DB/$n/files"
+		rm -rf "$ROOT$DB/$n"
+		echo "usunieto: $n"
+	done
+}
+
+cmd_list() {
+	for d in "$ROOT$DB"/*; do
+		[ -f "$d/info" ] || continue
+		PKG_NAME=; PKG_VERSION=; PKG_DESC=; . "$d/info"
+		printf '%-20s %-10s %s\n' "$PKG_NAME" "$PKG_VERSION" "$PKG_DESC"
+	done
+}
+
+cmd_info() {
+	[ -f "$ROOT$DB/$1/info" ] || die "nie zainstalowano: $1"
+	PKG_NAME=; PKG_VERSION=; PKG_DESC=; PKG_DEPS=; . "$ROOT$DB/$1/info"
+	echo "Nazwa:        $PKG_NAME"; echo "Wersja:       $PKG_VERSION"
+	echo "Opis:         $PKG_DESC"; echo "Zaleznosci:   ${PKG_DEPS:--}"
+	echo "Plikow:       $(wc -l < "$ROOT$DB/$1/files")"
+}
+
+cmd_files() { [ -f "$ROOT$DB/$1/files" ] || die "nie zainstalowano: $1"; cat "$ROOT$DB/$1/files"; }
+
+cmd_owns() {
+	p=${1#/}
+	for d in "$ROOT$DB"/*; do
+		grep -qx "$p" "$d/files" 2>/dev/null && { basename "$d"; exit 0; }
+	done
+	die "zaden pakiet nie zawiera: /$p"
+}
+
+cmd_search() { ls "$REPO" 2>/dev/null | grep '\.mango$' | grep -i -- "${1:-}" || true; }
+
+cmd_pack() {
+	dir=$1; name=$2; ver=$3; desc=${4:-}; deps=${5:-}
+	[ -d "$dir" ] && [ -n "$name" ] && [ -n "$ver" ] || die "uzycie: mango pack <katalog> <nazwa> <wersja> [opis] [zaleznosci]"
+	out="$PWD/$name-$ver.mango"
+	printf 'PKG_NAME="%s"\nPKG_VERSION="%s"\nPKG_DESC="%s"\nPKG_DEPS="%s"\n' "$name" "$ver" "$desc" "$deps" > "$dir/.PKGINFO"
+	tar -czf "$out" -C "$dir" . || { rm -f "$dir/.PKGINFO"; die "tar nie powiodl sie"; }
+	rm -f "$dir/.PKGINFO"
+	echo "utworzono: $out"
+}
+
+cmd_index() {
+	mkdir -p "$REPO"
+	: > "$REPO/INDEX"
+	for f in "$REPO"/*.mango; do
+		[ -f "$f" ] || continue
+		b=$(basename "$f")
+		n=$(echo "$b" | sed 's/-[0-9][^-]*\.mango$//')
+		echo "$n $b" >> "$REPO/INDEX"
+	done
+	echo "INDEX: $(wc -l < "$REPO/INDEX") pakietow"
+}
+
+cmd=$1; [ $# -gt 0 ] && shift
+case "$cmd" in
+	install|add|i)  cmd_install "$@" ;;
+	remove|del|rm)  cmd_remove "$@" ;;
+	list|ls)        cmd_list ;;
+	info)           cmd_info "$@" ;;
+	files)          cmd_files "$@" ;;
+	owns)           cmd_owns "$@" ;;
+	search|s)       cmd_search "$@" ;;
+	pack)           cmd_pack "$@" ;;
+	index)          cmd_index ;;
+	help|-h|--help|"") usage ;;
+	*) die "nieznane polecenie: $cmd (mango help)" ;;
+esac

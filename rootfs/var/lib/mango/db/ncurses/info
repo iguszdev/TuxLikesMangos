@@ -1,0 +1,4 @@
+PKG_NAME="ncurses"
+PKG_VERSION="6.5"
+PKG_DESC="baza terminali (terminfo)"
+PKG_DEPS=""

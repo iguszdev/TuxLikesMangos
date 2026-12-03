@@ -1,0 +1,83 @@
+NoGrabServer
+RestartPreviousState
+DecorateTransients
+NoDefaults
+BorderWidth 3
+FramePadding 2
+TitlePadding 2
+ButtonIndent 2
+TitleButtonBorderWidth 0
+TitleFont "-adobe-helvetica-bold-r-normal--12-120-75-75-p-70-iso8859-1"
+ResizeFont "-adobe-helvetica-bold-r-normal--12-120-75-75-p-70-iso8859-1"
+MenuFont "-adobe-helvetica-bold-r-normal--12-120-75-75-p-70-iso8859-1"
+IconFont "-adobe-helvetica-bold-r-normal--10-100-75-75-p-60-iso8859-1"
+IconManagerFont "-adobe-helvetica-bold-r-normal--12-120-75-75-p-70-iso8859-1"
+ShowIconManager
+SortIconManager
+IconManagerGeometry "150x5+6+6" 1
+IconifyByUnmapping
+RandomPlacement
+NoTitleHighlight
+Color
+{
+    DefaultBackground "gray85"
+    DefaultForeground "black"
+    BorderColor "gray60"
+    BorderTileForeground "gray85"
+    BorderTileBackground "gray60"
+    TitleForeground "black"
+    TitleBackground "gray75"
+    MenuForeground "black"
+    MenuBackground "gray85"
+    MenuTitleForeground "white"
+    MenuTitleBackground "#3b3a8f"
+    MenuShadowColor "gray40"
+    IconForeground "black"
+    IconBackground "gray85"
+    IconBorderColor "gray60"
+    IconManagerForeground "black"
+    IconManagerBackground "gray85"
+    IconManagerHighlight "#3b3a8f"
+}
+LeftTitleButton ":iconify" = f.iconify
+RightTitleButton ":resize" = f.resize
+Button1 = : root : f.menu "Applications"
+Button2 = : root : f.menu "TwmWindows"
+Button3 = : root : f.menu "Applications"
+Button1 = : title : f.move
+Button2 = : title : f.raiselower
+Button3 = : title : f.menu "Window"
+Button1 = : frame : f.resize
+Button1 = : icon : f.iconify
+Button1 = : iconmgr : f.iconify
+Button3 = : iconmgr : f.menu "Window"
+"Tab" = m : all : f.warpring "next"
+menu "Applications"
+{
+    "Aplikacje"          f.title
+    "xterm"              f.exec "xterm &"
+    "xterm (ciemny)"     f.exec "xterm -bg black -fg white -T xterm &"
+    "xclock"             f.exec "xclock -analog &"
+    "xeyes"              f.exec "xeyes &"
+    "xcalc"              f.exec "xcalc &"
+    "xload"              f.exec "xload &"
+    "xlogo"              f.exec "xlogo &"
+    ""                   f.nop
+    "Okna"               f.menu "TwmWindows"
+    ""                   f.nop
+    "Odswiez twm"        f.restart
+    "Wyjdz z X"          f.quit
+    "Wylacz komputer"    f.exec "poweroff &"
+}
+menu "Window"
+{
+    "Okno"       f.title
+    "Ikonizuj"   f.iconify
+    "Zmien rozmiar" f.resize
+    "Przesun"    f.move
+    "Na wierzch" f.raise
+    "Na spod"    f.lower
+    ""           f.nop
+    "Zamknij"    f.delete
+    "Zabij"      f.destroy
+}

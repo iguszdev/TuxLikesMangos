@@ -1,0 +1,16 @@
+#!/sbin/openrc-run
+description="Login na porcie szeregowym (gdy jadro ma console=ttyS0)"
+depend() { need localmount; }
+start() {
+	grep -q 'console=ttyS0' /proc/cmdline || { einfo "pomijam (brak console=ttyS0)"; return 0; }
+	ebegin "getty na ttyS0"
+	setsid sh -c 'while :; do /sbin/getty -L 115200 ttyS0 vt100; sleep 1; done' >/dev/null 2>&1 &
+	echo $! > /run/serial-getty.pid
+	eend 0
+}
+stop() {
+	[ -f /run/serial-getty.pid ] || return 0
+	kill "$(cat /run/serial-getty.pid)" 2>/dev/null
+	rm -f /run/serial-getty.pid
+	return 0
+}

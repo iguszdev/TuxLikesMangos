@@ -1,0 +1,7 @@
+#!/sbin/openrc-run
+description="Synchronizacja czasu (busybox ntpd)"
+command=/usr/sbin/ntpd
+command_args="-n -p pool.ntp.org -p time.cloudflare.com"
+command_background=true
+pidfile=/run/ntpd.pid
+depend() { use net logger; }

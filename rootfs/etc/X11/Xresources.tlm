@@ -1,0 +1,14 @@
+XTerm*background: white
+XTerm*foreground: black
+XTerm*cursorColor: black
+XTerm*font: -misc-fixed-medium-r-semicondensed--13-120-75-75-c-60-iso8859-1
+XTerm*boldFont: -misc-fixed-bold-r-semicondensed--13-120-75-75-c-60-iso8859-1
+XTerm*scrollBar: true
+XTerm*rightScrollBar: true
+XTerm*saveLines: 2000
+XTerm*borderWidth: 1
+XTerm*internalBorder: 3
+XTerm*termName: xterm-256color
+XClock*update: 1
+XCalc*background: gray85
+XCalc*foreground: black

@@ -1,0 +1,144 @@
+Settings.o: Settings.c config.h Settings.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdint.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/stdint.h \
+ Hashtable.h HeaderLayout.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h Macros.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/math.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/string.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/strings.h XUtils.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdio.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/alloca.h Compat.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/fcntl.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/fcntl.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/unistd.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/stat.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/stat.h Row.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/endian.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h Object.h \
+ RichString.h ProvideCurses.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/curses.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/ncurses_dll.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdarg.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/wchar.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/unctrl.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/curses.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/wctype.h RowField.h \
+ linux/ProcessField.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/ctype.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/errno.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/errno.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/limits.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/limits.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/pwd.h CRT.h \
+ DynamicColumn.h Process.h Table.h Vector.h DynamicScreen.h Panel.h \
+ FunctionBar.h Meter.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/time.h ListItem.h \
+ Machine.h UsersTable.h linux/Platform.h Action.h Header.h HeaderLayout.h \
+ Machine.h Meter.h Vector.h Object.h Panel.h Process.h Settings.h \
+ BatteryMeter.h DiskIOMeter.h Hashtable.h Macros.h Meter.h \
+ NetworkIOMeter.h Panel.h Process.h ProcessLocksScreen.h InfoScreen.h \
+ FunctionBar.h IncSet.h Macros.h RichString.h Settings.h SignalsPanel.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/signal.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/signal.h \
+ CommandLine.h generic/gettime.h generic/hostname.h generic/uname.h
+config.h:
+Settings.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdint.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/stdint.h:
+Hashtable.h:
+HeaderLayout.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+Macros.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/math.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/string.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/strings.h:
+XUtils.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdio.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/alloca.h:
+Compat.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/fcntl.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/fcntl.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/stat.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/stat.h:
+Row.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/endian.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h:
+Object.h:
+RichString.h:
+ProvideCurses.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/curses.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/ncurses_dll.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdarg.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/wchar.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/unctrl.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/curses.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/wctype.h:
+RowField.h:
+linux/ProcessField.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/ctype.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/errno.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/errno.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/pwd.h:
+CRT.h:
+DynamicColumn.h:
+Process.h:
+Table.h:
+Vector.h:
+DynamicScreen.h:
+Panel.h:
+FunctionBar.h:
+Meter.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/time.h:
+ListItem.h:
+Machine.h:
+UsersTable.h:
+linux/Platform.h:
+Action.h:
+Header.h:
+HeaderLayout.h:
+Machine.h:
+Meter.h:
+Vector.h:
+Object.h:
+Panel.h:
+Process.h:
+Settings.h:
+BatteryMeter.h:
+DiskIOMeter.h:
+Hashtable.h:
+Macros.h:
+Meter.h:
+NetworkIOMeter.h:
+Panel.h:
+Process.h:
+ProcessLocksScreen.h:
+InfoScreen.h:
+FunctionBar.h:
+IncSet.h:
+Macros.h:
+RichString.h:
+Settings.h:
+SignalsPanel.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/signal.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/signal.h:
+CommandLine.h:
+generic/gettime.h:
+generic/hostname.h:
+generic/uname.h:

@@ -1,0 +1,13 @@
+/home/ignus/Downloads/tlm-build/wpa/build/wpa_supplicant/src/eap_common/eap_pwd_common.o: \
+ ../src/eap_common/eap_pwd_common.c \
+ /home/ignus/Downloads/tlm-build/wpa/src/utils/includes.h \
+ /home/ignus/Downloads/tlm-build/wpa/src/utils/build_config.h \
+ /home/ignus/Downloads/tlm-build/wpa/src/utils/common.h \
+ /home/ignus/Downloads/tlm-build/wpa/src/utils/os.h \
+ /home/ignus/Downloads/tlm-build/wpa/src/utils/wpa_debug.h \
+ /home/ignus/Downloads/tlm-build/wpa/src/utils/wpabuf.h \
+ /home/ignus/Downloads/tlm-build/wpa/src/utils/const_time.h \
+ /home/ignus/Downloads/tlm-build/wpa/src/common/dragonfly.h \
+ /home/ignus/Downloads/tlm-build/wpa/src/crypto/sha256.h \
+ /home/ignus/Downloads/tlm-build/wpa/src/crypto/crypto.h \
+ ../src/eap_common/eap_defs.h ../src/eap_common/eap_pwd_common.h

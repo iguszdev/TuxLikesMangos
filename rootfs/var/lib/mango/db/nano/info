@@ -1,0 +1,4 @@
+PKG_NAME="nano"
+PKG_VERSION="8.2"
+PKG_DESC="edytor tekstu nano"
+PKG_DEPS=""

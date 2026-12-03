@@ -1,0 +1,42 @@
+#!/bin/sh
+# startgui - srodowisko graficzne TuxLikeMangos (Xorg + twm w stylu lat 90.)
+die() { echo "startgui: $*" >&2; exit 1; }
+[ "$(id -u)" = 0 ] || die "uruchom jako root (wpisz: su)"
+command -v Xorg >/dev/null 2>&1 || die "brak Xorg w tym obrazie (zbuduj z TLM_GUI=1)"
+[ -c /dev/fb0 ] || die "brak /dev/fb0 - jadro nie utworzylo framebuffera"
+. /etc/tuxlikemangos/console.conf 2>/dev/null
+KB=${KEYMAP:-pl}
+mkdir -p /tmp/.X11-unix /var/log /var/lib/xkb
+chmod 1777 /tmp/.X11-unix
+export HOME=${HOME:-/root}
+gen_input() { # $1 = uklad klawiatury
+	awk -v layout="$1" '
+	BEGIN { RS = ""; FS = "\n" }
+	{
+		h = ""
+		for (i = 1; i <= NF; i++) if ($i ~ /^H: Handlers=/) h = $i
+		ev = ""
+		if (match(h, /event[0-9]+/)) ev = substr(h, RSTART, RLENGTH)
+		if (ev == "") next
+		if (h ~ /kbd/ && h ~ /leds/) kb[++nk] = ev
+		else if (h ~ /kbd/) kbx[++nx] = ev
+		else if (h ~ /mouse[0-9]/) ms[++nm] = ev
+	}
+	END {
+		if (nk == 0) for (i = 1; i <= nx; i++) kb[++nk] = kbx[i]
+		print "Section \"ServerFlags\"\n    Option \"AutoAddDevices\" \"false\"\nEndSection\n"
+		for (i = 1; i <= nk; i++)
+			printf "Section \"InputDevice\"\n    Identifier \"kbd%d\"\n    Driver \"evdev\"\n    Option \"Device\" \"/dev/input/%s\"\n    Option \"XkbLayout\" \"%s\"\nEndSection\n\n", i, kb[i], layout
+		for (i = 1; i <= nm; i++)
+			printf "Section \"InputDevice\"\n    Identifier \"mouse%d\"\n    Driver \"evdev\"\n    Option \"Device\" \"/dev/input/%s\"\nEndSection\n\n", i, ms[i]
+		print "Section \"ServerLayout\"\n    Identifier \"tlm\""
+		for (i = 1; i <= nk; i++) printf "    InputDevice \"kbd%d\" \"%s\"\n", i, (i == 1 ? "CoreKeyboard" : "SendCoreEvents")
+		for (i = 1; i <= nm; i++) printf "    InputDevice \"mouse%d\" \"%s\"\n", i, (i == 1 ? "CorePointer" : "SendCoreEvents")
+		print "EndSection"
+	}' /proc/bus/input/devices
+}
+gen_input "$KB" > /etc/X11/xorg.conf.d/20-tlm-input.conf
+grep -q 'InputDevice "kbd1"' /etc/X11/xorg.conf.d/20-tlm-input.conf || echo "startgui: uwaga - nie wykryto klawiatury" >&2
+VT=vt$(fgconsole 2>/dev/null || echo 1)
+echo "Uruchamiam X ($VT). Log: /var/log/Xorg.0.log"
+exec xinit /etc/X11/xinitrc.tlm -- /usr/bin/Xorg :0 "$VT" -nolisten tcp -keeptty

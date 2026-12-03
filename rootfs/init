@@ -1,0 +1,36 @@
+#!/bin/busybox sh
+export PATH=/sbin:/bin:/usr/sbin:/usr/bin
+# gdy /init z jakiegokolwiek powodu sie zakonczy (np. blad), przejdz do powloki ratunkowej
+# zamiast konczyc PID 1 (kernel panic: Attempted to kill init)
+trap 'echo "TuxLikeMangos: /init zakonczyl sie (kod $?) - powloka ratunkowa" >/dev/console 2>&1; exec /sbin/rescue' EXIT
+# straznik: gdy /init uruchomi sie ponownie (rekurencja = fork-bomba), stop
+if [ -n "$TLM_BOOT" ]; then
+	echo "TuxLikeMangos: /init wywolany rekurencyjnie - przerywam" >/dev/console 2>&1
+	exec /sbin/rescue
+fi
+export TLM_BOOT=1
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev 2>/dev/null
+# gdy devtmpfs sie nie zamontowal (albo czegos brakuje), utworz wezly recznie
+mkdir -p /dev/pts /dev/shm
+[ -c /dev/console ] || mknod -m 600 /dev/console c 5 1
+[ -c /dev/null ]    || mknod -m 666 /dev/null c 1 3
+[ -c /dev/zero ]    || mknod -m 666 /dev/zero c 1 5
+[ -c /dev/random ]  || mknod -m 666 /dev/random c 1 8
+[ -c /dev/urandom ] || mknod -m 666 /dev/urandom c 1 9
+[ -c /dev/tty ]     || mknod -m 666 /dev/tty c 5 0
+[ -c /dev/ptmx ]    || mknod -m 666 /dev/ptmx c 5 2
+for n in 0 1 2 3 4 5 6; do [ -c /dev/tty$n ] || mknod -m 620 /dev/tty$n c 4 $n; done
+[ -c /dev/ttyS0 ]   || mknod -m 660 /dev/ttyS0 c 4 64
+if [ -x /bin/busybox ] && [ -x /sbin/openrc ]; then
+	case "$(cat /proc/cmdline 2>/dev/null)" in
+		*tlm.init=busybox*) trap - EXIT; exec /bin/busybox init ;;
+	esac
+	if [ -x /sbin/tlm-init ]; then trap - EXIT; exec /sbin/tlm-init; fi
+	echo "TuxLikeMangos: brak /sbin/tlm-init - uruchamiam init BusyBox" >/dev/console 2>&1
+	trap - EXIT
+	exec /bin/busybox init
+fi
+echo "TuxLikeMangos: brak /sbin/init - uruchamiam powloke ratunkowa" >/dev/console 2>&1
+exec /sbin/rescue

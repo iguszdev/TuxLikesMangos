@@ -1,0 +1,29 @@
+libgnu_a-rawmemchr.o: rawmemchr.c ../config.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h string.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/string.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h \
+ strings.h /home/ignus/Downloads/tlm-build/sysroot/include/strings.h \
+ stddef.h /home/ignus/Downloads/tlm-build/sysroot/include/stddef.h \
+ limits.h /home/ignus/Downloads/tlm-build/sysroot/include/limits.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/limits.h stdint.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdint.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/stdint.h
+../config.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+string.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/string.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:
+strings.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/strings.h:
+stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stddef.h:
+limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/limits.h:
+stdint.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdint.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/stdint.h:

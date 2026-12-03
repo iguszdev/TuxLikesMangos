@@ -1,0 +1,11 @@
+#!/bin/sh
+xrdb -merge /etc/X11/Xresources.tlm
+twm -f /etc/X11/twm/system.twmrc &
+TWM=$!
+sleep 1
+# tlo ustawiamy PO starcie twm (twm potrafi je wyczyscic)
+xsetroot -solid "#3b3a8f" -cursor_name left_ptr
+xset s off -dpms 2>/dev/null
+xclock -analog -update 1 -geometry 110x110-8+8 -bg "#3b3a8f" -fg white -hd "#ffd24a" -hl "#ffd24a" &
+xterm -geometry 80x24+70+90 -T "mango@tuxlikemangos" &
+wait $TWM

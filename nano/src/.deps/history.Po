@@ -1,0 +1,103 @@
+history.o: history.c prototypes.h definitions.h ../config.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h \
+ ../lib/limits.h /home/ignus/Downloads/tlm-build/sysroot/include/limits.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/limits.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/param.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/resource.h \
+ ../lib/sys/time.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/time.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/resource.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/endian.h ../lib/dirent.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/dirent.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/dirent.h \
+ ../lib/sys/types.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h \
+ ../lib/regex.h ../lib/signal.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/signal.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/signal.h \
+ ../lib/stdlib.h /home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h \
+ ../lib/alloca.h ../lib/stddef.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stddef.h ../lib/unistd.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/unistd.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h \
+ ../lib/getopt-cdefs.h ../lib/getopt-pfx-core.h ../lib/getopt-core.h \
+ ../lib/sys/stat.h ../lib/time.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/time.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/stat.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/stat.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/curses.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/ncurses_dll.h \
+ ../lib/stdint.h /home/ignus/Downloads/tlm-build/sysroot/include/stdint.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/stdint.h \
+ ../lib/stdio.h /home/ignus/Downloads/tlm-build/sysroot/include/stdio.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdarg.h ../lib/wchar.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/wchar.h ../lib/string.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/string.h \
+ ../lib/strings.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/strings.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/unctrl.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/errno.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/errno.h
+prototypes.h:
+definitions.h:
+../config.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+../lib/limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/limits.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/param.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/resource.h:
+../lib/sys/time.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/time.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/resource.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/endian.h:
+../lib/dirent.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/dirent.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/dirent.h:
+../lib/sys/types.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/types.h:
+../lib/regex.h:
+../lib/signal.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/signal.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/signal.h:
+../lib/stdlib.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdlib.h:
+../lib/alloca.h:
+../lib/stddef.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stddef.h:
+../lib/unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/unistd.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/posix.h:
+../lib/getopt-cdefs.h:
+../lib/getopt-pfx-core.h:
+../lib/getopt-core.h:
+../lib/sys/stat.h:
+../lib/time.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/time.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/stat.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/stat.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/curses.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/ncurses_dll.h:
+../lib/stdint.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdint.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/stdint.h:
+../lib/stdio.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdio.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdarg.h:
+../lib/wchar.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/wchar.h:
+../lib/string.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/string.h:
+../lib/strings.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/strings.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/unctrl.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/errno.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/errno.h:

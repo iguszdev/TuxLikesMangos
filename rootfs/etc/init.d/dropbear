@@ -1,0 +1,8 @@
+#!/sbin/openrc-run
+description="Serwer SSH (dropbear)"
+command=/usr/sbin/dropbear
+command_args="-F -E -R -w"
+command_background=true
+pidfile=/run/dropbear.pid
+depend() { use net logger; }
+start_pre() { mkdir -p /etc/dropbear; }

@@ -1,0 +1,46 @@
+#!/bin/busybox sh
+export PATH=/sbin:/bin:/usr/sbin:/usr/bin
+export HOME=/root TERM=linux
+trap 'echo "tlm-init: zakonczyl sie nieoczekiwanie (kod $?) - powloka ratunkowa" >/dev/console 2>&1; exec /sbin/rescue' EXIT
+log() { echo "tlm-init: $*" >/dev/console 2>&1; }
+mkdir -p /run /tmp
+mountpoint -q /run || mount -t tmpfs -o nosuid,nodev tmpfs /run 2>/dev/null
+mkdir -p /run/openrc /run/lock /var/log
+mountpoint -q /dev/pts || { mkdir -p /dev/pts; mount -t devpts -o gid=5,mode=620 devpts /dev/pts 2>/dev/null; }
+mountpoint -q /dev/shm || { mkdir -p /dev/shm; mount -t tmpfs -o nosuid,nodev,mode=1777 tmpfs /dev/shm 2>/dev/null; }
+mountpoint -q /tmp || mount -t tmpfs -o nosuid,nodev tmpfs /tmp 2>/dev/null
+chmod 1777 /tmp
+
+stop_system() { # $1 = reboot | poweroff | halt
+	trap '' TERM USR1 USR2 INT
+	log "zatrzymywanie systemu ($1)..."
+	/sbin/openrc shutdown >/dev/null 2>&1
+	killall5 -15 2>/dev/null; sleep 1
+	killall5 -9 2>/dev/null
+	sync
+	umount -a -r 2>/dev/null
+	case "$1" in
+		reboot)   reboot -f ;;
+		poweroff) poweroff -f ;;
+		*)        halt -f ;;
+	esac
+	while :; do sleep 60; done
+}
+# busybox: reboot=TERM, halt=USR1, poweroff=USR2
+trap 'stop_system reboot' TERM INT
+trap 'stop_system halt' USR1
+trap 'stop_system poweroff' USR2
+trap '' HUP QUIT
+
+log "start (OpenRC + getty)"
+( /sbin/openrc sysinit; /sbin/openrc boot; /sbin/openrc default ) >/dev/console 2>&1 &
+
+for t in tty1 tty2 tty3; do
+	setsid /bin/busybox sh -c "while :; do /sbin/getty 38400 $t; sleep 1; done" >/dev/null 2>&1 &
+done
+
+# PID 1 nigdy sie nie konczy: zbiera osierocone procesy i czeka na sygnaly
+while :; do
+	wait
+	sleep 1
+done

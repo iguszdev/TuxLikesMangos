@@ -1,0 +1,19 @@
+libgnu_a-getopt1.o: getopt1.c ../config.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/assert.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h getopt.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/getopt.h getopt-cdefs.h \
+ getopt-pfx-core.h getopt-core.h getopt-pfx-ext.h getopt-ext.h \
+ getopt_int.h
+../config.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdbool.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/assert.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+getopt.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/getopt.h:
+getopt-cdefs.h:
+getopt-pfx-core.h:
+getopt-core.h:
+getopt-pfx-ext.h:
+getopt-ext.h:
+getopt_int.h:

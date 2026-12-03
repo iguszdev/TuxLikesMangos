@@ -1,0 +1,10 @@
+#!/sbin/openrc-run
+description="Klawiatura i font konsoli"
+depend() { need localmount; }
+start() {
+	[ -f /etc/tuxlikemangos/console.conf ] && . /etc/tuxlikemangos/console.conf
+	ebegin "Konsola: klawiatura ${KEYMAP:-us}"
+	[ -f "/usr/share/keymaps/${KEYMAP}.bmap" ] && loadkmap < "/usr/share/keymaps/${KEYMAP}.bmap"
+	[ -f "${FONT:-/nonexistent}" ] && setfont "$FONT" -C /dev/tty1 2>/dev/null
+	eend 0
+}

@@ -1,0 +1,120 @@
+#!/bin/sh
+# fastfetch dla TuxLikeMangos - wlasna implementacja (czysty sh + BusyBox)
+VERSION="2.0-mango"
+LOGO_FILE=/usr/share/tuxlikemangos/logo.txt
+LOGO_W=34
+SHOW_LOGO=1; LOGO_ONLY=0; PLAIN=0
+
+usage() {
+	cat <<EOT
+fastfetch (TuxLikeMangos) $VERSION
+Uzycie: fastfetch [opcje]
+  --no-logo     bez logo
+  --logo-only   tylko logo
+  --plain       bez kolorow
+  -v, --version wersja
+  -h, --help    ta pomoc
+Logo mozna zmienic w: $LOGO_FILE
+Format: tekst ASCII z kolorami {K} {W} {Y} {O} {G} (szary,bialy,zolty,pomaranczowy,zielony)
+EOT
+}
+
+for a in "$@"; do
+	case "$a" in
+		-h|--help) usage; exit 0;;
+		-v|--version) echo "fastfetch (TuxLikeMangos) $VERSION"; exit 0;;
+		--no-logo) SHOW_LOGO=0;;
+		--logo-only) LOGO_ONLY=1;;
+		--plain) PLAIN=1;;
+		*) echo "nieznana opcja: $a (sprobuj --help)" >&2; exit 1;;
+	esac
+done
+
+ESC=$(printf '\033')
+if [ "$PLAIN" = 1 ] || [ ! -t 1 ]; then
+	R=; K=; W=; Y=; O=; G=; B=
+else
+	R="${ESC}[0m"; B="${ESC}[1m"; K="${ESC}[38;5;245m"; W="${ESC}[1;37m"
+	Y="${ESC}[38;5;220m"; O="${ESC}[38;5;208m"; G="${ESC}[38;5;34m"
+fi
+
+[ -f /etc/os-release ] && . /etc/os-release
+HOST=$(cat /etc/hostname 2>/dev/null)
+USERN=$(id -un 2>/dev/null)
+KERNEL=$(uname -r)
+ARCH=$(uname -m)
+INITV=$(openrc --version 2>/dev/null | awk '{print $NF}')
+UP=$(awk '{s=int($1); d=int(s/86400); h=int((s%86400)/3600); m=int((s%3600)/60);
+	if (d>0) printf "%dd ", d; printf "%dh %dm", h, m}' /proc/uptime)
+CPU=$(awk -F': ' '/model name/{print $2; exit}' /proc/cpuinfo)
+CORES=$(grep -c '^processor' /proc/cpuinfo)
+LOAD=$(cut -d' ' -f1-3 /proc/loadavg)
+PKGS=$(ls /var/lib/mango/db 2>/dev/null | wc -l)
+IP=$(ip -4 addr show 2>/dev/null | awk '/inet / && !/127\.0\.0\.1/{print $2; exit}')
+RES=$(tr ',' 'x' < /sys/class/graphics/fb0/virtual_size 2>/dev/null)
+TTYN=$(tty 2>/dev/null | sed 's|/dev/||')
+MEMPCT=$(awk '/MemTotal/{t=$2} /MemAvailable/{a=$2} END{printf "%d", (t-a)*100/t}' /proc/meminfo)
+MEM=$(awk '/MemTotal/{t=$2} /MemAvailable/{a=$2} END{printf "%d MiB / %d MiB", (t-a)/1024, t/1024}' /proc/meminfo)
+DISK=$(df -h / 2>/dev/null | awk 'NR==2{print $3" / "$2" ("$5")"}')
+
+bar() { # procent -> [#####-----]
+	awk -v p="$1" -v on="$O" -v off="$K" -v r="$R" 'BEGIN{
+		n=int(p/10+0.5); printf "%s[", on
+		for(i=0;i<10;i++){ if(i==n) printf "%s", off; printf "%s", (i<n?"#":"-") }
+		printf "%s] %d%%", r, p }'
+}
+row() { printf '%s%-9s%s %s\n' "$O" "$1" "$R" "$2"; }
+
+INFO=$(mktemp)
+{
+	printf '%s%s%s@%s%s%s\n' "$Y" "$USERN" "$R" "$Y" "$HOST" "$R"
+	printf '%s\n' "------------------------------"
+	row "OS"       "${PRETTY_NAME:-TuxLikeMangos}"
+	row "Kernel"   "Linux $KERNEL"
+	row "Arch"     "$ARCH"
+	row "Init"     "OpenRC ${INITV}"
+	row "Libc"     "musl"
+	row "Pakiety"  "$PKGS (mango)"
+	row "Uptime"   "$UP"
+	row "Shell"    "$(basename "${SHELL:-/bin/sh}") (BusyBox)"
+	[ -n "$TTYN" ] && row "Terminal" "$TTYN"
+	[ -n "$RES" ]  && row "Ekran" "$RES"
+	row "CPU"      "${CPU:-?} ($CORES)"
+	row "Load"     "$LOAD"
+	row "Pamiec"   "$MEM"
+	row ""         "$(bar "$MEMPCT")"
+	[ -n "$DISK" ] && row "Dysk /" "$DISK"
+	[ -n "$IP" ]   && row "IP"     "$IP"
+	printf '\n%s###%s%s###%s%s###%s%s###%s%s###%s\n' "$K" "$R" "$W" "$R" "$Y" "$R" "$O" "$R" "$G" "$R"
+} > "$INFO"
+
+render_logo_line() {
+	raw=$1
+	plain=$(printf '%s' "$raw" | sed 's/{[A-Za-z]}//g')
+	pad=$((LOGO_W - ${#plain}))
+	[ "$pad" -lt 0 ] && pad=0
+	col=$(printf '%s' "$raw" | sed -e "s/{K}/$K/g" -e "s/{W}/$W/g" -e "s/{Y}/$Y/g" -e "s/{O}/$O/g" -e "s/{G}/$G/g")
+	printf '%s%s' "$col" "$R"
+	i=0; while [ "$i" -lt "$pad" ]; do printf ' '; i=$((i+1)); done
+}
+
+echo
+if [ "$SHOW_LOGO" = 0 ] || [ ! -f "$LOGO_FILE" ]; then
+	cat "$INFO"
+elif [ "$LOGO_ONLY" = 1 ]; then
+	while IFS= read -r l; do render_logo_line "$l"; echo; done < "$LOGO_FILE"
+else
+	exec 3<"$INFO"; exec 4<"$LOGO_FILE"
+	while :; do
+		have=0; lline=""; iline=""
+		if IFS= read -r lline <&4; then have=1; fi
+		if IFS= read -r iline <&3; then have=1; fi
+		[ "$have" = 1 ] || break
+		printf '  '
+		render_logo_line "$lline"
+		printf '  %s\n' "$iline"
+	done
+	exec 3<&- 4<&-
+fi
+echo
+rm -f "$INFO"

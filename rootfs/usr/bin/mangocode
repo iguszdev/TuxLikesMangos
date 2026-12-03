@@ -1,0 +1,433 @@
+#!/usr/bin/python3
+"""MangoCode - maly edytor/IDE do Pythona dla TuxLikeMangos (czysty Python, bez curses)."""
+import os, sys, re, time, termios, tty, select, subprocess, keyword, builtins, shutil, codecs
+
+VERSION = "1.0"
+KW = set(keyword.kwlist) | {"self", "cls"}
+BI = set(n for n in dir(builtins) if not n.startswith("_"))
+COL = {"kw": "38;5;208", "str": "38;5;114", "com": "38;5;244", "num": "38;5;220",
+       "bi": "38;5;204", "def": "38;5;81", "dec": "38;5;141"}
+TOKEN = re.compile(r'''(?P<com>\#.*)|(?P<str>[rRbBuUfF]{0,2}(?:"""|\'\'\'|"|\'))|(?P<dec>@[\w.]+)|(?P<num>\b\d[\d_]*\.?\d*(?:[eE][+-]?\d+)?\b)|(?P<id>[A-Za-z_]\w*)''')
+
+
+def highlight(line, st):
+    """Zwraca (lista stylow na znak, nowy stan wieloliniowego stringa)."""
+    n = len(line)
+    sty = [None] * n
+    i = 0
+    if st:
+        j = line.find(st)
+        if j < 0:
+            return ["str"] * n, st
+        for k in range(j + 3):
+            sty[k] = "str"
+        i = j + 3
+        st = None
+    prev = ""
+    while i < n:
+        m = TOKEN.search(line, i)
+        if not m:
+            break
+        a, b = m.start(), m.end()
+        g = m.lastgroup
+        if g == "com":
+            for k in range(a, n):
+                sty[k] = "com"
+            return sty, None
+        if g == "str":
+            q = m.group("str")
+            q = q[-3:] if q[-3:] in ('"""', "'''") else q[-1]
+            j = b
+            end = -1
+            while j < n:
+                if line[j] == "\\" and len(q) == 1:
+                    j += 2
+                    continue
+                if line.startswith(q, j):
+                    end = j + len(q)
+                    break
+                j += 1
+            if end < 0:
+                for k in range(a, n):
+                    sty[k] = "str"
+                return sty, (q if len(q) == 3 else None)
+            for k in range(a, end):
+                sty[k] = "str"
+            i = end
+            continue
+        word = m.group()
+        if g == "id":
+            s = "def" if prev in ("def", "class") else ("kw" if word in KW else ("bi" if word in BI else None))
+            prev = word
+        else:
+            s = g
+            prev = ""
+        if s:
+            for k in range(a, b):
+                sty[k] = s
+        i = b
+    return sty, st
+
+
+class Editor:
+    def __init__(self, path):
+        self.path = path
+        self.lines = [""]
+        self.cx = self.cy = self.top = self.left = 0
+        self.modified = False
+        self.msg = "Ctrl-S zapis | F5 uruchom | Ctrl-Q wyjscie | Ctrl-F szukaj | Ctrl-G linia | Ctrl-Z cofnij | Ctrl-T komentarz"
+        self.undo = []
+        self.clip = ""
+        self.quit_warn = False
+        self.fd = sys.stdin.fileno()
+        self.dec = codecs.getincrementaldecoder("utf-8")("replace")
+        self.old = None
+        self.last_find = ""
+        if path and os.path.exists(path):
+            with open(path, encoding="utf-8", errors="replace") as f:
+                self.lines = f.read().replace("\t", "    ").split("\n")
+            if len(self.lines) > 1 and self.lines[-1] == "":
+                self.lines.pop()
+        elif not path:
+            self.path = "untitled.py"
+            self.lines = ['print("Hello from MangoCode!")']
+            self.modified = True
+
+    # ---------- terminal ----------
+    def enter(self):
+        self.old = termios.tcgetattr(self.fd)
+        tty.setraw(self.fd)
+        sys.stdout.write("\x1b[?1049h")
+        sys.stdout.flush()
+
+    def leave(self):
+        sys.stdout.write("\x1b[0m\x1b[?25h\x1b[?1049l")
+        sys.stdout.flush()
+        if self.old:
+            termios.tcsetattr(self.fd, termios.TCSADRAIN, self.old)
+
+    def parse(self, buf):
+        if buf.startswith("\x1b"):
+            m = re.match(r"\x1b\[([0-9;]*)([A-Za-z~])", buf) or re.match(r"\x1b\[(\[)([A-E])", buf) or re.match(r"\x1bO()([A-Z])", buf)
+            if m:
+                num, fin = m.group(1), m.group(2)
+                table = {"A": "UP", "B": "DOWN", "C": "RIGHT", "D": "LEFT", "H": "HOME", "F": "END"}
+                key = table.get(fin)
+                if fin == "~":
+                    key = {"1": "HOME", "7": "HOME", "4": "END", "8": "END", "3": "DEL", "5": "PGUP", "6": "PGDN", "15": "F5"}.get(num)
+                if num == "[" and fin == "E":
+                    key = "F5"
+                if fin == "P" and buf.startswith("\x1bO"):
+                    key = None
+                return key or "?", buf[m.end():]
+            return "ESC", buf[1:]
+        c = buf[0]
+        rest = buf[1:]
+        if c in "\r\n":
+            return "ENTER", rest
+        if c in "\x7f\x08":
+            return "BACK", rest
+        if c == "\t":
+            return "TAB", rest
+        if ord(c) < 32:
+            return "C-" + chr(ord(c) + 96), rest
+        return c, rest
+
+    def keys(self):
+        buf = ""
+        while True:
+            while buf:
+                k, buf = self.parse(buf)
+                yield k
+            r, _, _ = select.select([self.fd], [], [], 0.3)
+            if r:
+                buf += self.dec.decode(os.read(self.fd, 256))
+            else:
+                yield None
+
+    # ---------- draw ----------
+    def draw(self):
+        cols, rows = shutil.get_terminal_size((80, 24))
+        h = max(1, rows - 2)
+        gut = len(str(len(self.lines))) + 1
+        w = max(1, cols - gut)
+        if self.cy < self.top:
+            self.top = self.cy
+        if self.cy >= self.top + h:
+            self.top = self.cy - h + 1
+        if self.cx < self.left:
+            self.left = self.cx
+        if self.cx >= self.left + w:
+            self.left = self.cx - w + 1
+        st = None
+        styles = {}
+        for i in range(0, min(len(self.lines), self.top + h)):
+            s, st = highlight(self.lines[i], st)
+            if i >= self.top:
+                styles[i] = s
+        out = ["\x1b[?25l\x1b[H"]
+        for r in range(h):
+            i = self.top + r
+            if i < len(self.lines):
+                line = self.lines[i]
+                sty = styles[i]
+                seg = line[self.left:self.left + w]
+                ss = sty[self.left:self.left + w]
+                out.append("\x1b[38;5;240m%*d \x1b[0m" % (gut - 1, i + 1))
+                cur = None
+                buf = []
+                for ch, s in zip(seg, ss):
+                    if s != cur:
+                        buf.append("\x1b[0m" + ("\x1b[%sm" % COL[s] if s else ""))
+                        cur = s
+                    buf.append(ch)
+                out.append("".join(buf) + "\x1b[0m")
+            else:
+                out.append("\x1b[38;5;240m%*s \x1b[0m" % (gut - 1, "~"))
+            out.append("\x1b[K\r\n")
+        mod = " [zmieniony]" if self.modified else ""
+        left = " MangoCode %s | %s%s" % (VERSION, self.path, mod)
+        right = "Ln %d, Col %d " % (self.cy + 1, self.cx + 1)
+        pad = max(1, cols - len(left) - len(right))
+        out.append("\x1b[7m" + (left + " " * pad + right)[:cols].ljust(cols) + "\x1b[0m\r\n")
+        out.append(self.msg[:cols] + "\x1b[K")
+        out.append("\x1b[%d;%dH\x1b[?25h" % (self.cy - self.top + 1, gut + self.cx - self.left + 1))
+        sys.stdout.write("".join(out))
+        sys.stdout.flush()
+
+    # ---------- editing ----------
+    def snap(self):
+        self.undo.append((list(self.lines), self.cx, self.cy))
+        if len(self.undo) > 300:
+            self.undo.pop(0)
+        self.modified = True
+
+    def clamp(self):
+        self.cy = max(0, min(self.cy, len(self.lines) - 1))
+        self.cx = max(0, min(self.cx, len(self.lines[self.cy])))
+
+    def insert(self, text):
+        self.snap()
+        l = self.lines[self.cy]
+        self.lines[self.cy] = l[:self.cx] + text + l[self.cx:]
+        self.cx += len(text)
+
+    def enter_key(self):
+        self.snap()
+        l = self.lines[self.cy]
+        before, after = l[:self.cx], l[self.cx:]
+        ind = len(before) - len(before.lstrip(" "))
+        if before.rstrip().endswith(":"):
+            ind += 4
+        self.lines[self.cy] = before
+        self.lines.insert(self.cy + 1, " " * ind + after)
+        self.cy += 1
+        self.cx = ind
+
+    def backspace(self):
+        l = self.lines[self.cy]
+        if self.cx > 0:
+            self.snap()
+            n = 1
+            if l[:self.cx].strip() == "" and self.cx % 4 == 0:
+                n = 4
+            self.lines[self.cy] = l[:self.cx - n] + l[self.cx:]
+            self.cx -= n
+        elif self.cy > 0:
+            self.snap()
+            p = self.lines[self.cy - 1]
+            self.cx = len(p)
+            self.lines[self.cy - 1] = p + l
+            del self.lines[self.cy]
+            self.cy -= 1
+
+    def delete(self):
+        l = self.lines[self.cy]
+        if self.cx < len(l):
+            self.snap()
+            self.lines[self.cy] = l[:self.cx] + l[self.cx + 1:]
+        elif self.cy + 1 < len(self.lines):
+            self.snap()
+            self.lines[self.cy] = l + self.lines[self.cy + 1]
+            del self.lines[self.cy + 1]
+
+    def prompt(self, label, default=""):
+        text = default
+        rows = shutil.get_terminal_size((80, 24))[1]
+        sys.stdout.write("\x1b[%d;1H\x1b[K%s%s" % (rows, label, text))
+        sys.stdout.flush()
+        for k in self.keys():
+            rows = shutil.get_terminal_size((80, 24))[1]
+            if k == "ENTER":
+                return text
+            if k in ("ESC", "C-c", "C-q"):
+                return None
+            if k == "BACK":
+                text = text[:-1]
+            elif k and len(k) == 1:
+                text += k
+            sys.stdout.write("\x1b[%d;1H\x1b[K%s%s" % (rows, label, text))
+            sys.stdout.flush()
+        return None
+
+    def save(self):
+        if not self.path or self.path == "untitled.py" and not os.path.exists(self.path):
+            name = self.prompt("Zapisz jako: ")
+            if not name:
+                self.msg = "Anulowano zapis"
+                return False
+            self.path = name
+        try:
+            with open(self.path, "w", encoding="utf-8") as f:
+                f.write("\n".join(self.lines) + "\n")
+            self.modified = False
+            self.msg = "Zapisano: %s (%d linii)" % (self.path, len(self.lines))
+            return True
+        except OSError as e:
+            self.msg = "Blad zapisu: %s" % e
+            return False
+
+    def run(self):
+        if not self.save():
+            return
+        self.leave()
+        os.system("clear")
+        print("--- MangoCode: uruchamiam %s ---\n" % self.path)
+        t = time.time()
+        try:
+            rc = subprocess.call([sys.executable, "-u", self.path])
+        except KeyboardInterrupt:
+            rc = "przerwano"
+        print("\n--- koniec (kod %s, %.2fs). Enter = wroc do edytora ---" % (rc, time.time() - t))
+        try:
+            input()
+        except EOFError:
+            pass
+        self.enter()
+        self.msg = "Program zakonczony (kod %s)" % rc
+
+    def find(self):
+        q = self.prompt("Szukaj: ", self.last_find)
+        if not q:
+            return
+        self.last_find = q
+        for off in range(1, len(self.lines) + 1):
+            i = (self.cy + (0 if off == 1 else off - 1)) % len(self.lines)
+            start = self.cx + 1 if off == 1 else 0
+            j = self.lines[i].find(q, start)
+            if j >= 0:
+                self.cy, self.cx = i, j
+                self.msg = "Znaleziono w linii %d" % (i + 1)
+                return
+        self.msg = "Nie znaleziono: %s" % q
+
+    def goto(self):
+        v = self.prompt("Idz do linii: ")
+        if v and v.isdigit():
+            self.cy = int(v) - 1
+            self.cx = 0
+            self.clamp()
+
+    def toggle_comment(self):
+        self.snap()
+        l = self.lines[self.cy]
+        s = l.lstrip(" ")
+        ind = l[:len(l) - len(s)]
+        self.lines[self.cy] = ind + (s[2:] if s.startswith("# ") else s[1:] if s.startswith("#") else "# " + s)
+        self.clamp()
+
+    def handle(self, k):
+        if k != "C-q":
+            self.quit_warn = False
+        l = self.lines[self.cy]
+        if k == "UP":
+            self.cy -= 1
+        elif k == "DOWN":
+            self.cy += 1
+        elif k == "LEFT":
+            if self.cx > 0:
+                self.cx -= 1
+            elif self.cy > 0:
+                self.cy -= 1
+                self.cx = len(self.lines[self.cy])
+        elif k == "RIGHT":
+            if self.cx < len(l):
+                self.cx += 1
+            elif self.cy + 1 < len(self.lines):
+                self.cy += 1
+                self.cx = 0
+        elif k == "HOME":
+            self.cx = len(l) - len(l.lstrip(" ")) if self.cx == 0 or self.cx > len(l) - len(l.lstrip(" ")) else 0
+        elif k == "END":
+            self.cx = len(l)
+        elif k == "PGUP":
+            self.cy -= max(1, shutil.get_terminal_size((80, 24))[1] - 3)
+        elif k == "PGDN":
+            self.cy += max(1, shutil.get_terminal_size((80, 24))[1] - 3)
+        elif k == "ENTER":
+            self.enter_key()
+        elif k == "BACK":
+            self.backspace()
+        elif k == "DEL":
+            self.delete()
+        elif k == "TAB":
+            self.insert(" " * (4 - self.cx % 4))
+        elif k == "C-s":
+            self.save()
+        elif k in ("F5", "C-r"):
+            self.run()
+        elif k == "C-z":
+            if self.undo:
+                self.lines, self.cx, self.cy = self.undo.pop()
+                self.msg = "Cofnieto"
+        elif k == "C-k":
+            self.snap()
+            self.clip = self.lines[self.cy]
+            del self.lines[self.cy]
+            if not self.lines:
+                self.lines = [""]
+        elif k == "C-u":
+            self.snap()
+            self.lines.insert(self.cy, self.clip)
+        elif k == "C-f":
+            self.find()
+        elif k == "C-g":
+            self.goto()
+        elif k == "C-t":
+            self.toggle_comment()
+        elif k == "C-q":
+            if self.modified and not self.quit_warn:
+                self.msg = "Niezapisane zmiany! Ctrl-Q jeszcze raz = wyjdz bez zapisu"
+                self.quit_warn = True
+            else:
+                return True
+        elif k and len(k) == 1:
+            self.insert(k)
+        self.clamp()
+        return False
+
+    def loop(self):
+        self.enter()
+        try:
+            self.draw()
+            for k in self.keys():
+                if k is not None and self.handle(k):
+                    break
+                self.draw()
+        finally:
+            self.leave()
+
+
+def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+        print("MangoCode %s - edytor Pythona\nUzycie: mangocode [plik.py]\n"
+              "Klawisze: Ctrl-S zapis, F5/Ctrl-R uruchom, Ctrl-Q wyjscie, Ctrl-F szukaj,\n"
+              "Ctrl-G idz do linii, Ctrl-Z cofnij, Ctrl-K/Ctrl-U wytnij/wklej linie, Ctrl-T komentarz" % VERSION)
+        return
+    if not sys.stdin.isatty():
+        sys.exit("mangocode: wymaga terminala")
+    Editor(sys.argv[1] if len(sys.argv) > 1 else None).loop()
+
+
+if __name__ == "__main__":
+    main()

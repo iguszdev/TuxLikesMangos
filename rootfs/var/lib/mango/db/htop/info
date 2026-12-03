@@ -1,0 +1,4 @@
+PKG_NAME="htop"
+PKG_VERSION="3.3.0"
+PKG_DESC="monitor procesow htop"
+PKG_DEPS=""

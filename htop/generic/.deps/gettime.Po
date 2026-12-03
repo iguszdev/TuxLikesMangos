@@ -1,0 +1,21 @@
+generic/gettime.o: generic/gettime.c config.h generic/gettime.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/stdint.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/bits/stdint.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/time.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/features.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/string.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/strings.h \
+ /home/ignus/Downloads/tlm-build/sysroot/include/time.h
+config.h:
+generic/gettime.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/stdint.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/alltypes.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/bits/stdint.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/time.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/features.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/sys/select.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/string.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/strings.h:
+/home/ignus/Downloads/tlm-build/sysroot/include/time.h:

@@ -1,0 +1,9 @@
+#!/sbin/openrc-run
+description="Inicjalizacja generatora liczb losowych"
+depend() { before bootmisc; }
+start() {
+	ebegin "seedrng"
+	mkdir -p /var/lib/seedrng
+	seedrng >/dev/null 2>&1
+	eend 0
+}

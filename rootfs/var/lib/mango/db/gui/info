@@ -1,0 +1,4 @@
+PKG_NAME="gui"
+PKG_VERSION="v3.21"
+PKG_DESC="Xorg, twm, xterm, xclock, xeyes, xcalc (styl lat 90.)"
+PKG_DEPS=""
