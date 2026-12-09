@@ -235,9 +235,6 @@ tlm-build/
 └── repo/      pakiety .mango
 ```
 
-## Licencja
-
-Dodaj plik `LICENSE` (np. MIT dla skryptu). Pamiętaj, że budowane komponenty (Linux, musl, BusyBox, OpenRC, Dropbear, Xorg itd.) mają własne licencje.
 
 ## Podziękowania
 
