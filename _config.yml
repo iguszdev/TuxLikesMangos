@@ -1,3 +1,4 @@
 exclude:
   - sysroot/
   - gui-root/
+  - stage/
