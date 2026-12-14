@@ -1,0 +1,3 @@
+exclude:
+  - sysroot/
+  - gui-root/
